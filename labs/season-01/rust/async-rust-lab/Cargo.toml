@@ -1,0 +1,42 @@
+# Cargo.toml — the manifest for this lab. Read it top to bottom; every
+# line is explained.
+#
+# Build:   cargo build
+# Test:    cargo test
+# Run:     cargo run
+
+[package]
+name = "async-rust-lab"
+version = "0.1.0"
+# Rust 2024 edition. Editions are opt-in language levels (not versions
+# of the compiler): edition 2024 requires a Rust toolchain >= 1.85.
+# The course machine runs Rust 1.100, so this is safe.
+edition = "2024"
+# Documented minimum toolchain — cargo prints a clear error on older
+# compilers instead of a confusing edition parse failure.
+rust-version = "1.85"
+
+[dependencies]
+# tokio: the async runtime. Rust's std has async SYNTAX (async/await)
+# but no async RUNTIME — nothing to actually execute futures on. Tokio
+# is that runtime, plus the ecosystem of timers, channels, and task
+# tools. Features are additive (see README), so we enable exactly what
+# the lab uses:
+#   "rt"             - the task scheduler: tokio::spawn, JoinHandle
+#   "rt-multi-thread"- the multi-threaded scheduler (used by #[tokio::main])
+#   "macros"         - #[tokio::main] and #[tokio::test]
+#   "time"           - tokio::time::sleep and tokio::time::timeout
+#   "sync"           - tokio::sync::mpsc channels
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }
+
+# serde: the serialization/deserialization framework. The "derive"
+# feature enables #[derive(Serialize, Deserialize)] on your own structs
+# — the closest thing Rust has to pydantic models.
+serde = { version = "1", features = ["derive"] }
+
+# serde_json: JSON support for serde (serde itself is format-agnostic).
+serde_json = "1"
+
+# No [dev-dependencies] section is needed: the integration tests in
+# tests/ use the same three crates, and `cargo test` builds them with
+# the regular dependencies available.

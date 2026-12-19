@@ -1,0 +1,53 @@
+{
+  // tsconfig.json is read by `tsc` (the TypeScript compiler). Unlike plain
+  // JSON, it allows comments — we use them to teach each option.
+
+  "compilerOptions": {
+    // `strict` turns on the full type-checking suite: noImplicitAny,
+    // strictNullChecks, and friends. In production TypeScript this is the
+    // single most important switch: it is what makes `null` and `undefined`
+    // distinct types the compiler can reason about, instead of values that
+    // silently blow up at runtime.
+    "strict": true,
+
+    // Which JavaScript syntax level to EMIT. ES2022 supports top-level
+    // await, class fields, and the `Error` cause option — everything this
+       // lab uses natively, so no down-leveling shims are injected.
+    "target": "ES2022",
+
+    // `NodeNext` means "emit and resolve modules exactly the way Node.js
+    // does". Combined with `"type": "module"` in package.json, the compiler
+    // emits standard ES modules (ESM). ESM has one rule that surprises
+    // newcomers: relative imports MUST carry an explicit file extension,
+    // and for TypeScript that extension is `.js` (the name the file will
+    // HAVE after compilation), even though the source on disk is `.ts`.
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+
+    // Compiled output goes to dist/. Because rootDir is the project root,
+    // the two source folders keep their names under it:
+    //   src/*.ts    -> dist/src/*.js
+    //   tests/*.ts  -> dist/tests/*.test.js
+    // That is why the test script can point `node --test` at dist/tests/.
+    "outDir": "dist",
+    "rootDir": ".",
+
+    // We are building a runnable program, not a library: no need to emit
+    // .d.ts type declaration files.
+    "declaration": false,
+
+    // Interop helpers for importing CommonJS-style modules (Node's own
+    // built-ins are exposed that way under the hood). Harmless and
+    // recommended for any Node project.
+    "esModuleInterop": true,
+
+    // Don't type-check the contents of dependency .d.ts files. Not strictly
+    // required, but it prevents unrelated upstream type noise from breaking
+    // this lab's build on machines with different Node versions.
+    "skipLibCheck": true
+  },
+
+  // Only compile these two folders. Anything else in the project (README,
+  // dist/, node_modules/) is ignored.
+  "include": ["src", "tests"]
+}

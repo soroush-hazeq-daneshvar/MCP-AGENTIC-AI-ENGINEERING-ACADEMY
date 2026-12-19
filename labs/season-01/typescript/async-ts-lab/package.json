@@ -1,0 +1,14 @@
+{
+  "name": "async-ts-lab",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/",
+    "demo": "npm run build && node dist/src/index.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0"
+  }
+}

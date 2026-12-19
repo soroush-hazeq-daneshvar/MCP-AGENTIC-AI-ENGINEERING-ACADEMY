@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+
+# Tooling caches
+.pytest_cache/
+
+# Sample data policy: app.log and services.json are committed (small text
+# files, so the repo works right after checkout); metrics.db is a generated
+# binary artifact and is ignored. Run `make data` to (re)generate everything.
+sample_data/*.db
