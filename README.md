@@ -67,7 +67,7 @@ MCP-AGENTIC-AI-ENGINEERING-ACADEMY/
 | Season | Status |
 |---|---|
 | 01 — Software, AI and LLM Foundations | **Complete — approved 2026-12-19** |
-| 02 — MCP Architecture and Official Specifications | **In planning (STEP 1)** |
+| 02 — MCP Architecture and Official Specifications | **Complete — production validated 2026-12-19, awaiting approval** |
 | 03–10 | Planned (see `curriculum/roadmap.md`) |
 
 ## Verified ecosystem baseline (2026-12-19)
