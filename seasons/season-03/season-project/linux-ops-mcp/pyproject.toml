@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "linux-ops-mcp"
+version = "0.1.0"
+description = "Season 03 project (Python half): a linux-ops MCP server built on the official Python SDK (mcp 2.4.0) — tools, resources, URI templates, prompts, progress, cancellation."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "MCP & Agentic AI Engineering Academy" }]
+dependencies = [
+    # Official MCP Python SDK. Verified against exactly 2.4.0 (2026-12-21);
+    # the <3 bound keeps this on the v2 line described in the SDK docs.
+    "mcp>=2.4.0,<3",
+    "pydantic>=2",
+    # anyio ships with the SDK ("the whole SDK is written against anyio" —
+    # docs/get-started/installation.md); we declare it because we import it
+    # directly for sleep/cancellation primitives.
+    "anyio>=4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    # [cli] extra: the `mcp` command (mcp dev / mcp run / mcp install).
+    "mcp[cli]>=2.4.0,<3",
+]
+
+[project.scripts]
+linux-ops-mcp = "linux_ops_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/linux_ops_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Regression guard recommended by the SDK docs (docs/deprecated.md): any
+# deprecated SDK call (ctx.info(), ctx.log(), ...) becomes a test failure.
+filterwarnings = ["error::mcp.MCPDeprecationWarning"]

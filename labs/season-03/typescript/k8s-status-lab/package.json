@@ -1,0 +1,23 @@
+{
+  "name": "k8s-status-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Season 03 lab (chapter 03-06): a simulated Kubernetes status MCP server built on the TypeScript SDK v2 (@modelcontextprotocol/server 2.6.0).",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test dist/tests/",
+    "start": "npm run build && node dist/src/index.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.0.0"
+  }
+}

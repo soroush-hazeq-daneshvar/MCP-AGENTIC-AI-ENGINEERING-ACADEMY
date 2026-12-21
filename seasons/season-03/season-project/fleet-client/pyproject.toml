@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-client"
+version = "0.1.0"
+description = "Season 03 project (Python half): a multi-server MCP fleet client on the official Python SDK (mcp 2.4.0) — namespaced tool registry, rule-based routing, per-server timeouts, era-safe connections, discovery caching."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "MCP & Agentic AI Engineering Academy" }]
+dependencies = [
+    # Official MCP Python SDK. Verified against exactly 2.4.0 (2026-12-21).
+    "mcp>=2.4.0,<3",
+    "pydantic>=2",
+    "anyio>=4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    # The fleet is three sibling projects: this package plus the two servers
+    # it routes between. `make install` installs all three editable.
+]
+
+[project.scripts]
+fleet-client = "fleet_client.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleet_client"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Regression guard recommended by the SDK docs (docs/deprecated.md): any
+# deprecated SDK call (ctx.info(), ctx.log(), ...) becomes a test failure.
+filterwarnings = ["error::mcp.MCPDeprecationWarning"]

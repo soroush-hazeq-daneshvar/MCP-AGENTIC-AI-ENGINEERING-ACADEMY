@@ -68,7 +68,7 @@ MCP-AGENTIC-AI-ENGINEERING-ACADEMY/
 |---|---|
 | 01 — Software, AI and LLM Foundations | **Complete — approved 2026-12-19** |
 | 02 — MCP Architecture and Official Specifications | **Complete — approved 2026-12-21** |
-| 03 — Professional MCP Server Engineering | **In planning (STEP 1)** |
+| 03 — Professional MCP Server Engineering | **Complete — production validated 2026-12-21, awaiting approval** |
 | 04–10 | Planned (see `curriculum/roadmap.md`) |
 
 ## Verified ecosystem baseline (2026-12-19)

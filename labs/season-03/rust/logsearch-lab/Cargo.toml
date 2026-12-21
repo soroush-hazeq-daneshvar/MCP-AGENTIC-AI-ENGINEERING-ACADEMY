@@ -1,0 +1,34 @@
+[package]
+name = "logsearch-mcp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Season 03 lab (chapter 03-07): a read-only log-search MCP server built on rmcp 3.16, served over stdio."
+publish = false
+
+[dependencies]
+# rmcp 3.16.0 (crates.io, verified 2026-12-21). Features per the SDK docs:
+#   server        - ServerHandler + the tool system (rust/README.md Usage: `cargo add rmcp --features server`)
+#   transport-io  - the stdio transport `rmcp::transport::stdio` (rust/README.md Transports table)
+#   schemars      - JSON Schema 2020-12 generation for tool input schemas (crates/rmcp README, Feature Flags)
+# (`macros` is on by default and provides #[tool] / #[tool_router] via the rmcp-macros re-export.)
+rmcp = { version = "3.16", features = ["server", "schemars", "transport-io"] }
+
+# Third dependencies the README documents (rust/README.md, Third Dependencies):
+# tokio (async runtime), serde (Deserialize on the args structs), schemars (schema
+# generation), plus serde_json for JSON values. The code derives schemars traits
+# through the `rmcp::schemars` re-export - the documented import - so the derives
+# can never drift from the schema machinery rmcp itself uses; the direct `schemars`
+# dependency below records the README's third-dependency set and pins the same 1.x
+# line rmcp 3.16 uses (draft 2020-12 output).
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1"
+
+# The search tool itself - a plain Rust crate, no MCP involvement.
+regex = "1"
+
+[dev-dependencies]
+# Integration tests use only the dependencies above (tokio for #[tokio::test],
+# serde_json for the wire-shape assertions) plus std.

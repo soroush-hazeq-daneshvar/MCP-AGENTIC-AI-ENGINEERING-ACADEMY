@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "monitoring-mcp"
+version = "0.1.0"
+description = "Season 03 project (Python half): a DB-backed monitoring MCP server on the official Python SDK (mcp 2.4.0) — parameterized SQL, lifespan-held sqlite, progress, cancellation, server-minted scan handles."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "MCP & Agentic AI Engineering Academy" }]
+dependencies = [
+    # Official MCP Python SDK. Verified against exactly 2.4.0 (2026-12-21);
+    # the <3 bound keeps this on the v2 line described in the SDK docs.
+    "mcp>=2.4.0,<3",
+    "pydantic>=2",
+    # anyio ships with the SDK; declared because we import it directly.
+    "anyio>=4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    # [cli] extra: the `mcp` command (mcp dev / mcp run / mcp install).
+    "mcp[cli]>=2.4.0,<3",
+]
+
+[project.scripts]
+monitoring-mcp = "monitoring_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/monitoring_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Regression guard recommended by the SDK docs (docs/deprecated.md): any
+# deprecated SDK call (ctx.info(), ctx.log(), ...) becomes a test failure.
+filterwarnings = ["error::mcp.MCPDeprecationWarning"]

@@ -1,0 +1,29 @@
+{
+  "services": [
+    {
+      "name": "api-gateway",
+      "state": "running",
+      "details": "Serving traffic; elevated 5xx rate since 10:15Z while payment-service is failing."
+    },
+    {
+      "name": "payment-service",
+      "state": "failed",
+      "details": "Crash-looping since 10:12Z; cannot reach its upstream payment provider."
+    },
+    {
+      "name": "order-service",
+      "state": "running",
+      "details": "Healthy; order queue depth nominal."
+    },
+    {
+      "name": "auth-service",
+      "state": "running",
+      "details": "Healthy; token validation latency normal."
+    },
+    {
+      "name": "notification-service",
+      "state": "stopped",
+      "details": "Stopped for scheduled maintenance at 09:45Z."
+    }
+  ]
+}

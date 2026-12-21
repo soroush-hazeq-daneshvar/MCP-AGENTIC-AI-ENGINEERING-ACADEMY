@@ -1,0 +1,12 @@
+2026-12-21T09:00:01Z INFO api-server starting on :8080
+2026-12-21T09:00:02Z DEBUG cache warmed in 12ms
+2026-12-21T09:00:03Z INFO request GET /healthz 200
+2026-12-21T09:00:04Z WARN slow query took 1.9s
+2026-12-21T09:00:05Z ERROR failed to connect to db: connection refused
+2026-12-21T09:00:06Z INFO retrying db connection (1/3)
+2026-12-21T09:00:07Z ERROR failed to connect to db: connection refused
+2026-12-21T09:00:08Z INFO retrying db connection (2/3)
+2026-12-21T09:00:09Z ERROR failed to connect to db: connection refused
+2026-12-21T09:00:10Z FATAL giving up after 3 attempts
+2026-12-21T09:00:11Z INFO shutdown initiated
+2026-12-21T09:00:12Z INFO bye
