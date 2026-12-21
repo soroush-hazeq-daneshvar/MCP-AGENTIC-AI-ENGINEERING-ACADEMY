@@ -1,4 +1,4 @@
-# k8s-status-lab — Chapter 03-06: The TypeScript SDK v2
+# k8s-status-mcp — Chapter 03-06 lab & Season 03 fleet member: The TypeScript SDK v2
 
 A simulated **Kubernetes status** MCP server — four read-only tools over a
 deterministic in-memory cluster — built on the official **TypeScript SDK v2**
@@ -59,7 +59,7 @@ built-in `node:test` + `node:assert` — no jest/vitest.
 ## 3. Setup and run
 
 ```bash
-cd labs/season-03/typescript/k8s-status-lab
+cd seasons/season-03/season-project/k8s-status-mcp
 npm install
 npm test        # build + run the full offline suite
 npm run start   # build + serve on stdio (waits for a client on stdin)

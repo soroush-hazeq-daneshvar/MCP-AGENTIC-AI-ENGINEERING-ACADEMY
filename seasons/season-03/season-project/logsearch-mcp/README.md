@@ -67,7 +67,7 @@ README's transport/feature tables require for what it uses
 ## 3. Setup and run
 
 ```bash
-cd labs/season-03/rust/logsearch-lab
+cd seasons/season-03/season-project/logsearch-mcp
 cargo build          # compiles the server + tests
 cargo test           # offline, deterministic: fixture-driven integration tests
 cargo run            # serves on stdio against tests/data/ (waits for a client)

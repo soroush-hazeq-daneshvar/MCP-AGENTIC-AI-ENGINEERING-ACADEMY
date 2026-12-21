@@ -100,7 +100,7 @@ flowchart LR
 
 ### 3.3 `k8s-status-mcp` — TypeScript, Streamable HTTP
 
-**Why TypeScript:** the cluster-status server is the web-ecosystem citizen — the grown-up version of the 03-06 lab (`k8s-status-lab`). It is built on `@modelcontextprotocol/server` with Zod v4 schemas.
+**Why TypeScript:** the cluster-status server is the web-ecosystem citizen — the 03-06 lab itself, promoted to a full fleet member (`k8s-status-mcp`). It is built on `@modelcontextprotocol/server` with Zod v4 schemas.
 
 **Protocol surface exercised:**
 
@@ -111,7 +111,7 @@ flowchart LR
 
 ### 3.4 `logsearch-mcp` — Rust, stdio
 
-**Why Rust:** log search is the performance corner — scanning large files — and Rust delivers a single static binary a host can launch without a runtime. It is the grown-up version of the 03-07 lab (`logsearch-lab`).
+**Why Rust:** log search is the performance corner — scanning large files — and Rust delivers a single static binary a host can launch without a runtime. It is the 03-07 lab itself, promoted to a full fleet member (`logsearch-mcp`).
 
 **Protocol surface exercised:**
 

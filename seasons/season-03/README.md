@@ -56,8 +56,8 @@ Lesson files are relative to `seasons/season-03/`; labs are relative to the repo
 | 03-03 | Resources, Templates, and Subscriptions | `lessons/03-03-resources-templates-subscriptions.md` | `labs/season-03/lab-03-03-resources-templates-subscriptions.ipynb` | 6 | `quiz-03-03.md` |
 | 03-04 | Prompts and Completions | `lessons/03-04-prompts-and-completions.md` | `labs/season-03/lab-03-04-prompts-and-completions.ipynb` | 5 | `quiz-03-04.md` |
 | 03-05 | Structured Tool Outputs | `lessons/03-05-structured-tool-outputs.md` | `labs/season-03/lab-03-05-structured-outputs.ipynb` | 6 | `quiz-03-05.md` |
-| 03-06 | TypeScript SDK v2 | `lessons/03-06-typescript-sdk-v2.md` | `labs/season-03/typescript/k8s-status-lab/` (project) | 7 | `quiz-03-06.md` |
-| 03-07 | Rust SDK: rmcp | `lessons/03-07-rust-sdk-rmcp.md` | `labs/season-03/rust/logsearch-lab/` (project) | 8 | `quiz-03-07.md` |
+| 03-06 | TypeScript SDK v2 | `lessons/03-06-typescript-sdk-v2.md` | `season-project/k8s-status-mcp/` (TS lab = fleet server) | 7 | `quiz-03-06.md` |
+| 03-07 | Rust SDK: rmcp | `lessons/03-07-rust-sdk-rmcp.md` | `season-project/logsearch-mcp/` (Rust lab = fleet server) | 8 | `quiz-03-07.md` |
 | 03-08 | MCP Client Engineering | `lessons/03-08-mcp-client-engineering.md` | `labs/season-03/lab-03-08-client-engineering.ipynb` | 7 | `quiz-03-08.md` |
 | 03-09 | Errors, Timeouts, Retries, and Cancellation | `lessons/03-09-errors-timeouts-retries-cancellation.md` | `labs/season-03/lab-03-09-errors-timeouts-retries.ipynb` | 6 | `quiz-03-09.md` |
 | 03-10 | Concurrency, State, and Database Integration | `lessons/03-10-concurrency-state-database-integration.md` | `labs/season-03/lab-03-10-database-backed-tools.ipynb` | 7 | `quiz-03-10.md` |
@@ -87,7 +87,7 @@ The Python SDK is the season's reference compiler: the decorator surface, the `C
 TypeScript and Rust. Shorter chapters, because the protocol is the same; denser, because the packaging, typing systems, and era defaults differ.
 
 - **Prerequisites:** Phase I. You need the wire mapping cold before you can see what `registerTool` and `#[tool]` compile to.
-- **Output:** one TypeScript server (`k8s-status-lab`) and one Rust server (`logsearch-lab`), each with offline tests.
+- **Output:** one TypeScript server (`k8s-status-mcp`) and one Rust server (`logsearch-mcp`), each with offline tests — both are full fleet members in the season project.
 - **Feeds:** the TypeScript and Rust fleet servers; the comparison in 03-12.
 
 ### Phase III — The client half and failure engineering (03-08 → 03-09)
@@ -154,7 +154,7 @@ Season 02's Python 3.11+ environment carries over, plus: **Node.js 20+** (TypeSc
 Season 03 is complete when **all** of the following hold:
 
 1. **All 12 lessons read** — including the labs' prerequisite reading.
-2. **All labs executed** — every notebook run top-to-bottom with real outputs; both standalone projects (`k8s-status-lab`, `logsearch-lab`) built and passing their own tests.
+2. **All labs executed** — every notebook run top-to-bottom with real outputs; both standalone projects (`k8s-status-mcp`, `logsearch-mcp`) built and passing their own tests.
 3. **Season project built and tested** — the Fleet's tests pass **in all three languages**, and the Inspector smoke checklist passes for every server and for the fleet-client.
 4. **Quizzes: ≥ 80% average** across `quiz-03-01.md` … `quiz-03-12.md`.
 5. **Season exam: ≥ 80%.**

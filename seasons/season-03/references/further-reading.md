@@ -67,7 +67,7 @@ The Rust SDK's guide **is** the repository README — there is no separate site.
 | **`rmcp` crate README** — https://github.com/modelcontextprotocol/rust-sdk/tree/main/crates/rmcp | The feature-flag table and the transport matrix — the package layout IS the feature selection. |
 | **`rmcp-macros` crate README** — https://github.com/modelcontextprotocol/rust-sdk/tree/main/crates/rmcp-macros | The macro catalog: when `#[tool_router(server_handler)]` suffices vs the two-block `#[tool_router]` + `#[tool_handler]` form. |
 | **API reference** — https://docs.rs/rmcp | Generated signatures for everything the README demonstrates. |
-| **Examples** — https://github.com/modelcontextprotocol/rust-sdk/tree/main/examples | Runnable server/client pairs per feature (stdio, streamable HTTP, subscriptions, MRTR, tasks, elicitation). The best template source for the `logsearch-lab` and `logsearch-mcp`. |
+| **Examples** — https://github.com/modelcontextprotocol/rust-sdk/tree/main/examples | Runnable server/client pairs per feature (stdio, streamable HTTP, subscriptions, MRTR, tasks, elicitation). The best template source for the `logsearch-mcp` server. |
 
 ---
 
