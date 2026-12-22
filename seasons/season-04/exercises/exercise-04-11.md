@@ -1,321 +1,166 @@
-# Season 04 -- Exercise 04-11: CI/CD for MCP Services
+# Season 04 — Exercise 04-11: CI/CD for MCP Services
 
-**Lesson:** `seasons/season-04/lessons/04-11-cicd-for-mcp-services.md`
-**Est. total time:** 5--7 hours
-**Stack:** GitLab CI (self-hosted runner or `gitlab-runner exec` for
-local), Docker/Podman, Python 3.12, `mcp` 2.4.0, pytest, Trivy,
-cosign, kind. No paid APIs; all tests run offline; the integration
-stage uses kind with locally loaded images.
-
-Work inside your Season 03 fleet checkout:
-`seasons/season-03/season-project/monitoring-mcp/` unless an exercise
-says otherwise. Keep the lab rules: pinned versions in `pyproject.toml`,
-`README.md` notes for anything you had to look up.
+**Lesson:** `seasons/season-04/lessons/04-11-cicd-for-mcp-servicecs.md`
+**Lab:** no notebook (per the season README: exercises + the season
+project's pipeline carry this chapter)
+**Est. total time:** 4–5 hours
+**Stack:** Python 3.12, `mcp[cli]` 2.4.0, pytest, GitLab CI syntax
+(runner optional — the exercises are writable and testable locally),
+docker/podman for the build exercises. Offline for all test
+exercises. No paid APIs.
 
 ---
 
-## Exercise 1: The pipeline, end to end (75--90 min)
+## Exercise 1: The Q10 pipeline, repaired and proven (60–90 min)
 
-**Statement.** Build the complete `.gitlab-ci.yml` for monitoring-mcp
-per the lesson's stage design (lint → test → security → build → scan →
-deploy), run it locally with `gitlab-runner exec docker` (or push to a
-self-hosted GitLab with a runner), and verify every stage green with
-its own signal.
+Take the quiz's first-cut `.gitlab-ci.yml` (five defects: the
+`--exit-code 0` scan, the `:latest` tags, security-tests inside the
+test stage, no signing, no admission verification) and repair it as
+`pipeline/ci.yml` — then *prove* each repair:
 
-**Acceptance criteria:**
+1. **The gate**: write a local `scan-gate.sh` that runs
+   `trivy image --severity HIGH,CRITICAL --exit-code 1 …` against a
+   fixture image (or a stub scanner emitting fixture findings) —
+   assert the script exits 1 on a HIGH finding and 0 on a clean one.
+   With `--exit-code 0`, assert it exits 0 *despite* the finding (the
+   defect, demonstrated).
+2. **The tags**: assert (grep) the deploy job references
+   `$CI_COMMIT_SHA`, never `latest`; write the two-sentence
+   provenance/rollback justification as a comment at the deploy job.
+3. **The separation**: promote `security-tests` to its own stage;
+   assert (grep) the stages list contains it between test and build.
+4. **Signing + admission**: add `cosign sign` at build and
+   `cosign verify --key …` as the deploy job's first line; stub both
+   (echo-based) if cosign is unavailable locally.
 
-1. `.gitlab-ci.yml` at the repo root with the six stages and these
-   jobs:
-   - `lint` — `ruff check` + `mypy` (or `pyright`): the cheap gates.
-   - `unit-tests` — `pytest tests/unit/ tests/protocol/` with the
-     in-process `Client(mcp)` pattern: the SDK protocol stack, tool
-     logic, schema validation.
-   - `authz-tests` — `pytest tests/authz/` with the fake AS, local
-     JWKS, and signed token fixtures (Exercise 2).
-   - `security-battery` — its own **stage** with the refusal contracts
-     (Exercise 3).
-   - `build-image` — docker build, tag
-     `$CI_REGISTRY_IMAGE/monitoring-mcp:$CI_COMMIT_SHA` (immutable;
-     never `latest`), push, cosign sign.
-   - `vulnerability-scan` — Trivy on the pushed image,
-     `--exit-code 1`, HIGH/CRITICAL, with a `.trivyignore`
-     allowlist.
-   - `deploy-staging` — `kubectl set image` + rollout status (auto on
-     main).
-   - `deploy-production` — same, `when: manual`.
-2. Every job has a `timeout:` (bounded runtimes) and the test jobs
-   need no network (assert by inspection: no `pip install` in the
-   job scripts — the image carries the locked venv).
-3. A local run: either `gitlab-runner exec docker <job>` for each
-   job, or a `Makefile` target `make ci-local` that runs the same
-   scripts locally; every stage green.
-4. README note: the stage-order organizing principle in one sentence
-   (cheap, fast gates reject bad changes first; the image is built
-   once and scanned as the artifact that will actually run; deploy
-   is the last, gated step).
-
-**Hints.** The lesson §9.1 is the complete YAML; this exercise is
-adapting it to your repo and proving it runs. For `gitlab-runner
-exec`, the variables (`$CI_COMMIT_SHA`) are not auto-set —
-pass them explicitly or use `$CI_COMMIT_SHORT_SHA`-like stand-ins and
-document the substitution.
+**Acceptance:** the repaired yaml; the gate script's two assertions
+(blocking vs reporting); a one-paragraph note per repair naming the
+defect it closes (§4.4–§4.6's language).
 
 ---
 
-## Exercise 2: The fake AS and the token fixtures (60--75 min)
+## Exercise 2: The frozen-fixture auth matrix (75–90 min)
 
-**Statement.** Implement the `FakeAS` (the lesson §9.2 shape) with
-fixture keys, a JWKS endpoint, and a minting helper; then write the
-HTTP-layer authorization tests (401, 403 + `insufficient_scope`)
-against the real `TokenVerifier`.
+Build `tests/http_auth/` for the monitoring-mcp shape (a small SDK
+server + the lab-04-03 verifier pattern, HMAC fixtures):
 
-**Acceptance criteria:**
+1. `fixtures.py`: the fake AS (fixture key + token minter
+   `make_token(scope=, sub=, exp=, aud=, iss=)`) and the **frozen**
+   constants: `FROZEN_NOW`, `VALID_TOKEN` (exp = FROZEN_NOW + 3600),
+   `EXPIRED_TOKEN` (exp = FROZEN_NOW - 1), `READ_ONLY_TOKEN`,
+   wrong-issuer and wrong-audience tokens.
+2. `test_edge.py`: the matrix — valid → 200-path; expired → 401;
+   wrong iss/aud → 401; read-only against the write tool → the
+   handler's refusal/403. All against a loopback server (ephemeral
+   port, same-cell teardown).
+3. **The determinism proof**: run the suite twice in a row and diff
+   the runtimes (both under a second); assert zero network syscalls
+   by running with sockets-to-non-localhost blocked (or simply: the
+   suite passes with the network interface name impossible — the
+   honest version: grep the suite for httpx calls to non-127.0.0.1
+   and assert none).
 
-1. `tests/authz/fake_as.py`:
-   - An RSA keypair generated at session start (fixed seed or
-     checked-in fixture key).
-   - `jwks()` — the public key in JWKS form.
-   - `mint(subject=..., client_id=..., scopes=[...], audience=...,
-     expires_in=3600, expired=False) -> str` — signs with RS256; the
-     `iat`/`exp` are **frozen absolute values** (`self._now =
-     1_700_000_000` or a job-start epoch passed in) — no test can
-     flake by crossing a real-time boundary.
-   - Variants: expired token, wrong audience, wrong issuer, missing
-     scopes.
-2. `tests/authz/test_401_403.py` with the HTTP-layer tests (httpx
-   `ASGITransport` against the server app):
-   - No token → `401` + `WWW-Authenticate` (with `resource_metadata`).
-   - Expired token → `401` + `error="invalid_token"`.
-   - Valid token, read scope only, write tool → `403` +
-     `error="insufficient_scope"` + `scope="incidents:write"`.
-   - Wrong-audience token → `401` (the verifier rejects; the test
-     asserts the specific refusal).
-3. The verifier under test performs **real** signature verification
-   against the fixture JWKS: a test with a tampered token body
-   (flip a byte in the payload, keep the signature) → rejected.
-4. A determinism test: run the suite twice; the fixture tokens have
-   the same `exp`/`nbf` values both runs (no time drift).
-5. README note: why signing fixture tokens (not calling a live AS)
-   preserves the real trust chain (the verifier still performs
-   real crypto against the fixture keys — only the issuer is
-   local) and what that buys (determinism, offline isolation, exact
-   claim fabrication: `exp` edge cases, wrong audience, missing
-   scope — the cases a real AS would never conveniently issue).
-
-**Hints.** The lesson §4.3 and quiz Q3 are the sources. The frozen
-`self._now` is the discipline: mint tokens with absolute timestamps.
-PyJWT (`jwt.encode`) with `cryptography` for RSA — both pinned in the
-lockfile. httpx `ASGITransport(app=build_app(...))` gives the HTTP
-layer in-process: real routing, real middleware, no sockets.
+**Acceptance:** the matrix green, twice, fast; the frozen-constants
+grep (no `time.time()` in the fixtures — constants only).
 
 ---
 
-## Exercise 3: The security battery as a distinct stage (60--75 min)
+## Exercise 3: The flaky test, felt (45 min)
 
-**Statement.** Implement the seven refusal contracts (lesson §4.4
-table) as a pytest suite in `tests/security/`, each test with a
-distinct failure name that maps to a specific attack class; then
-inject a deliberate regression into the server and verify the
-battery catches it under its own name.
+Take this deliberately wall-clock-dependent security test and fix it:
 
-**Acceptance criteria:**
+```python
+def test_expired_token_is_rejected(server_with_auth):
+    token = make_token(exp=time.time() - 1)   # depends on NOW
+    resp = server_with_auth.post(auth=token, json=tools_call("query"))
+    assert resp.status_code == 401
 
-1. `tests/security/test_battery.py` (or one file per contract) with
-   these seven tests, each named for its attack class:
-   - `test_unauthenticated_call_returns_401` (04-03).
-   - `test_read_scope_token_on_write_tool_returns_403_insufficient_scope`
-     (04-03).
-   - `test_traversal_payload_is_contained` — `../../etc/passwd` in a
-     path argument is refused with the resolved-path message (04-07).
-   - `test_injected_tool_result_is_data_not_instructions` — a tool
-     result containing a fake `system:` line does not change the
-     server's behavior (04-05).
-   - `test_ssrf_private_ip_is_refused` — a private-IP URL argument
-     is refused by the egress policy (04-06).
-   - `test_rate_limit_returns_429_with_retry_after` — per-identity
-     quota exceeded → `429` + `Retry-After` (04-08).
-   - `test_audit_record_written_for_every_call` — the sink receives
-     a record with the six mandatory fields (04-08).
-2. Each test is offline and deterministic: fixture tokens, injected
-   clock, no network.
-3. **The regression drill:** comment out the scope check in the
-   write-tool handler (one line), run the battery, and verify:
-   - `test_read_scope_token_on_write_tool_returns_403_insufficient_scope`
-     fails — under its own name.
-   - The other six still pass (the failure is isolated to the
-     broken contract).
-   - Restore the check; all seven green.
-4. README note: the fail-closed separation argument (quiz Q4) —
-   why the battery's red is a security signal that cannot be read
-   as "just a flaky feature test," and what the battery must
-   guarantee to earn that separation (offline, deterministic,
-   one red signal per blocked attack).
+def test_rate_limit_blocks_the_hammer(server):
+    for _ in range(100):
+        resp = server.post(json=tools_call("query"))
+    time.sleep(1.0)                            # real sleep
+    assert server.bucket.tokens == 5.0        # depends on real elapsed
+```
 
-**Hints.** The lesson §4.4's table is the contract list. For the
-injected-tool-result test: call a tool whose *result* is controlled
-by the test (a fixture-backed result), verify the next call is
-unaffected — the point is that results are data, and the server
-never executes instructions from them.
+**Task:** (a) Make the first test *deterministic*: the frozen
+`EXPIRED_TOKEN` fixture (a constant `exp`), the verifier's clock left
+production-real (the fixture is frozen, not the verifier). (b) Make
+the second deterministic: the injected clock (lab-04-08's harness).
+(c) Write the argument as a docstring: why a wall-clock security test
+is a rehearsal for ignoring the alarm (§4.7's thesis, in your words).
+
+**Acceptance:** both tests pass twice in a row with identical
+runtimes; the docstring argument; grep proves zero `time.sleep` in
+the file.
 
 ---
 
-## Exercise 4: Debug -- the broken pipeline (45--60 min)
-
-**Statement.** This `.gitlab-ci.yml` is the team's first cut. It has
-the three defects the quiz's code question plants. Find them, fix
-them, and verify each fix with a local run.
-
-**Starter code (buggy):**
+## Exercise 4: Debug — the pipeline that deploys on red (45 min)
 
 ```yaml
 stages: [lint, test, build, scan, deploy]
-unit-tests:
-  stage: test
-  script:
-    - uv run pytest tests/ -q
 security-tests:
   stage: test
+  allow_failure: true              # "security findings shouldn't block"
   script:
-    - uv run pytest tests/security/ -q
-build-image:
-  stage: build
-  script:
-    - docker build -t $REGISTRY/mcp:latest .
-    - docker push $REGISTRY/mcp:latest
+    - uv run pytest tests/security -q
 vulnerability-scan:
   stage: scan
   script:
-    - trivy image --severity HIGH,CRITICAL --exit-code 0 $REGISTRY/mcp:latest
+    - trivy image --severity HIGH,CRITICAL --exit-code 0 $IMAGE:latest
 deploy-production:
   stage: deploy
+  when: on_success
   script:
-    - kubectl set image deploy/secure-monitoring-mcp
-        server=$REGISTRY/mcp:latest
+    - kubectl set image deploy/mcp server=$IMAGE:latest
 ```
 
-**Acceptance criteria:**
+**Task:** (a) Name the three defects that each independently let a
+red pipeline deploy (`allow_failure: true` on the battery; the
+`--exit-code 0` scan; `:latest` masking what deployed). (b) For each,
+the failure story in one sentence — what attack ships to production
+through that hole. (c) Fix all three; assert (grep) the fixed file:
+no `allow_failure` on security jobs, `--exit-code 1`, `$CI_COMMIT_SHA`
+in deploy. (d) State the principle the three fixes share (§4.1's
+organizing rule).
 
-1. A written defect list (one line each) with the fix:
-   - **(a) The scan never blocks:** `--exit-code 0` makes Trivy
-     report findings but exit successfully — a report, not a gate.
-     The corrected line: `--exit-code 1` (fail the job on
-     HIGH/CRITICAL), plus a `.trivyignore` for reviewed exceptions.
-   - **(b) Floating `latest` tags:** the deploy references an image
-     that can silently change — reproducibility is gone (the image
-     running is not necessarily the image scanned) and rollback is
-     undefined ("latest of what?"). The correct tagging scheme:
-     `$CI_COMMIT_SHA` per commit, immutable, referenced by deploy
-     and rollback alike.
-   - **(c) Security tests inside the `test` stage:** the battery's
-     red signal blurs into feature-test noise. The fix: promote
-     `security-tests` to its own **stage** (e.g., `security`
-     between test and build) so the failure has its own name —
-     while still guaranteeing offline, deterministic, one-red-per-
-     attack (§4.4's conditions).
-2. Each fix verified locally: run the scan with `--exit-code 1`
-   against an image with a known CVE (a fixture image or
-   `--ignore-unfixed` off) and watch the job fail; deploy reference
-   by SHA and confirm `kubectl set image` receives the immutable
-   tag.
-3. The corrected pipeline is Exercise 1's file — this exercise's
-   output is the defect list plus the diff.
-4. README note: which defect is the most dangerous in production
-   (the scan gate — it silently disables a security control; the
-   floating tag is a close second) and which review question
-   would have caught each.
-
-**Hints.** The quiz Q10 is exactly this pipeline — the answer key's
-three parts are the defect list. For the local Trivy run:
-`trivy image --severity HIGH,CRITICAL --exit-code 1
---ignore-unfixed python:3.12-slim` against the local build proves
-the gate without a registry round trip.
+**Acceptance:** the three one-sentence failure stories; the fixed
+file passing the grep assertions; the principle named.
 
 ---
 
-## Exercise 5: Design -- three languages, one pipeline (60--75 min)
+## Exercise 5: Design — the fleet's pipeline (60 min)
 
-**Statement.** Design (do not implement) the fleet-wide pipeline: the
-three server languages (Python: linux-ops-mcp, monitoring-mcp; Rust:
-k8s-status-mcp; TypeScript: logsearch-mcp, fleet-client) on one gate
-structure. Which stages and jobs are shared templates, which are
-per-service, and where the MCP-specific test patterns (in-process
-client, fake AS, battery) live in each language's native stack.
+Write `fleet-pipeline.md` — one page, the secure-monitoring-mcp
+pipeline as a specification:
 
-**Deliverables:**
+| Field | Your decision |
+|---|---|
+| Stages + jobs | (the full list; one "proves" line each) |
+| The offline test strategy | (in-process + http-auth + battery; what each sees) |
+| The fixture set | (fake AS, frozen tokens, injected clocks — the determinism contract) |
+| Image naming + promotion | (per-commit tag; sign at build; the promotion path dev→staging→prod) |
+| The scan gate | (severities, exit-code, the exception process with owner+expiry) |
+| Admission control | (signature verification at deploy; the pinned key's home) |
+| Rollback | (the rule; the exact command; what the audit+provenance join answers) |
+| Supply-chain controls | (signing/attestation/digest-base/lockfile/admission — each mapped to its attack) |
 
-1. `docs/fleet-pipeline-design.md` (1--2 pages):
-   - The shared stage structure (lint → test → security → build →
-     scan → deploy) as a YAML template with per-service variables
-     (`IMAGE`, deployment name, namespace).
-   - Per-language lint/test jobs: Python (ruff/mypy, pytest); Rust
-     (cargo clippy, cargo test); TypeScript (eslint/tsc, vitest).
-   - The MCP-specific patterns per language:
-     - The in-process client pattern in each language's SDK (Python:
-       `Client(mcp)`; TypeScript: the equivalent in-process session;
-       Rust: the test harness pattern) — the "exercises the protocol
-       stack, skips the HTTP layer" property, stated per language.
-     - The fake AS + fixture tokens: shared test helpers across the
-       Python services; the same RSA fixture keys can sign tokens
-       for every service's verifier tests.
-     - The security battery: which contracts apply to which service
-       (the battery exists only for the authenticated servers; the
-       client and the Rust service have contract tests but not a
-       battery).
-   - The artifact identity rule: every image tagged by commit SHA,
-     signed, scanned, admitted by policy — one rule, five services.
-2. A review checklist: what a merge request touching only
-   `fleet-client` (TypeScript) should run (and not run) — the
-   per-service path through the shared structure.
-3. README note: the trade-off between one pipeline with per-service
-   variables vs one pipeline per service (coupling vs duplication),
-   and which the fleet should choose.
-
-**Hints.** The lesson §6 architecture diagram shows the fleet
-structure. The design exercise's core argument: the *gate structure*
-is universal (lint/test/security/build/scan/deploy), but the
-*MCP-specific test patterns* are language-specific — and the fake
-AS's fixture keys are shareable across services because every
-verifier performs the same JWT verification.
+**Acceptance:** every row with exact values or named components; the
+supply-chain row citing §4.8's five controls with their attacks; the
+rollback row naming both evidence systems (04-08's trail + this
+chapter's attestations).
 
 ---
 
-## Exercise 6 (stretch): The kind integration stage (45--60 min)
+## Exercise 6 (stretch): The local pipeline, run (45–60 min)
 
-**Statement.** Implement the kind-based integration job (lesson
-§9.3): a real cluster on the runner, the image loaded, health probes
-green, a scripted end-to-end conversation, teardown in `after_script`
-— with an offline fallback documented for runners without Docker.
+Make Exercise 1's pipeline *actually run* locally: a `run-local.sh`
+that executes the stages in order (lint → unit → battery → build →
+scan-stub → deploy-stub) against the monitoring-mcp checkout, each
+stage a real command, the scan stub emitting a fixture finding once
+then clean. Assert: the run stops at scan when the finding is
+present, completes when clean — the fail-closed ordering, felt.
 
-**Acceptance criteria:**
-
-1. `.gitlab-ci.yml` (excerpt) with the `integration-kind` job:
-   - `kind create cluster --name ci-$CI_PIPELINE_ID --wait 60s`.
-   - `kind load docker-image --name ci-$CI_PIPELINE_ID $IMAGE:$TAG`.
-   - `kubectl apply -f k8s/` + rollout status with a timeout.
-   - The probe: `kubectl port-forward` + `curl --fail
-     http://127.0.0.1:18080/health` (the unauthenticated custom
-     route — right for probes).
-   - The end-to-end conversation: the fleet-client (or the in-process
-     client over a real socket) calls `query_metrics` and asserts a
-     structured result.
-   - `after_script: kind delete cluster --name ci-$CI_PIPELINE_ID
-     || true` — a failed job does not leak a cluster.
-2. A rules gate: the integration job runs on `main` merges only
-   (not MR pipelines — the ~90s cluster cost is not worth it per
-   commit).
-3. **The offline fallback:** a documented path for runners without
-   Docker — the same end-to-end conversation against a local
-   uvicorn process (`uvicorn server:app` on a test port + the
-   fleet-client against `http://127.0.0.1:PORT/mcp`), preserving
-   the "real HTTP, real conversation" property without the cluster.
-   State in the README which properties the fallback loses (probes,
-   Deployment/rollout semantics, multi-replica statelessness).
-4. README note: which integration signals kind adds over the
-   local-uvicorn fallback (probe behavior, rollout status, the
-   two-replica statelessness proof from 04-10 Exercise 1) and why
-   those are worth 90 seconds on main merges.
-
-**Hints.** The lesson §9.3 is the complete YAML. The port-forward +
-`curl /health` pattern is the 04-10 probe discipline: custom routes
-are never authenticated, which is exactly right for a health check
-and wrong for anything private.
+**Acceptance:** two runs (red-run stops at scan with the finding
+named; green-run completes) captured in your notes; the stage order
+grep-verified in the script.
