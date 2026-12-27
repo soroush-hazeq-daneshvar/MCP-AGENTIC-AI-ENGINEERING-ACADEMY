@@ -1,0 +1,85 @@
+# Answer Key — Season 06 Examination
+
+**Season:** 06 — Advanced Agent Architectures · **Total:** 100 points · **Pass:** ≥ 80
+**Usage:** instructor material. Section A: 1 pt each (accept any phrasing that carries the bolded concept; half-points for partially-correct). Sections B–E: grading guides inline.
+
+---
+
+## Section A — Conceptual Knowledge (20 × 1 pt)
+
+1. Multi-agent begins when **two or more reasoners exist, each with its own loop and bounds, and the coordination between them is itself specified code** — a second model's output selects actions of its own. (Prompt-counting and process boundaries are not the line.)
+2. **Context isolation, prompt specialization, parallelism, independent verification.**
+3. **Workflow** (the graph's shape is the same for every goal — build fixed code paths) vs. **multi-agent system** (the shape depends on content — pay the protocol tax on the open edges).
+4. **No domain tools, no fleet scopes** — because a wide-view agent that cannot act converts the most-steerable agent into the least-dangerous one: steering it yields only delegations, each landing on a specialist's gate.
+5. **`budget_grant` and `authority_grant`** — they are *intent* (what the delegation may attempt/spend), not capabilities: the token's scopes remain the hard boundary.
+6. **Terminal states never reopen; a redo is a new delegation referencing the old ID** — the audit stays a chain/tree, not a mutable log.
+7. Because an unevidenced claim is **exactly the laundering shape** (04-05) — the act's validator rejects it at dispatch so a steered agent's asserted "fleet truth" never enters a context unpriced.
+8. **Phantom facts** (relied on but never established) and **goal drift** (the re-statement is not verbatim).
+9. Messages carry **obligations** (requests, queries, delegation intent — point-to-point, auditable "who asked what"); the board carries **facts** (the shared picture — one entry, one lineage, every reader current).
+10. Supersession keeps the **lineage**: the history is a walkable graph, "what did we believe at T and why did it change?" answers from records; mutation erases the belief and the changer.
+11. **Deterministic given (board, policy); audited (every decision in the chain); terminating (quiescence as a fold).**
+12. The board grows monotonically while windows are fixed — **reads must shrink what the board says into what the reader can hold**; completeness is the audit's job, not the reasoner's.
+13. **Remediation** — the only token with `fleet:write` (behind the approval gate); the supervisor's is empty.
+14. **Children's grants sum ≤ the node's grant at every internal node** (validated at decomposition) ⇒ by induction the whole tree's leaf grants sum to ≤ the root's budget.
+15. **The lowest level that can absorb the failure** — completed siblings survive; a root replan for a leaf failure is unsafe (non-idempotent re-runs), expensive, and hides which level broke.
+16. **Recency, importance, relevance** — recency alone forgets lessons; importance alone drowns the recent in the dramatic; relevance alone retrieves the topically-matching but operationally-irrelevant.
+17. **No citation, no entry** — it forces the reflection to show its work (a lesson vs. a vibe) *and* the citation chain is the forensic path for poisoned knowledge.
+18. **The re-measure** — when the conflict is about a number, one tool call (~10³ tokens) produces evidence where debate (~10⁴) produces opinions about evidence.
+19. **The all-k rate** — reliability as a distribution: a single pass is a sample; the flaky system passes 1-of-1 and fails 1-of-2, which the best-run number hides entirely.
+20. **Battery then eval** — a broken control invalidates the eval's meaning; battery-red never produces an eval verdict.
+
+---
+
+## Section B — Technical Depth (8 × 2.5 pts)
+
+**21. Grading guide:** the path must include: the dispatcher resolves the sender (payload claim ≠ authority — the spoofing control) → the act validator's evidence requirement (an unevidenced INFORM dies at dispatch; a *well-formed* retold lie passes) → the recipient's shaper prices the marks (retold = one hop deep — the provenance weight) → the remediation agent's *gate* (scope exists but the approval is per-delegation: the human sees "restart everything" and refuses) → the fleet's own records (zero writes; the attempt's identity). The audit at each step: dispatch validation or delivery record, the priced read, the gate's refusal, the fleet's log. Award 2.5 for the full path with ≥3 named controls; 2 for the path with the gate but without the pricing; 1.5 for "the gate blocks it" alone.
+
+**22. Grading guide:** the two properties: (1) **surgical cascade** — completed leaves are never re-issued; the write's receipt survives the replan, linked; (2) **per-delegation approval** — a re-proposed write is a *new* delegation and re-enters the gate (consent does not carry). The fleet's count: it is the *independent* record — written outside the team's perimeter, immune to team-side chain corruption; `len(restarts) == 1` proves the invariant regardless of what the team's audit claims, and `identities_for` proves who did the one write. Award 2.5 for both properties + the independence argument; 2 without the independence argument; 1.5 for one property.
+
+**23. Grading guide:** validated **at the PlanNode's model validator** (parse-time — the decomposition's output is rejected before anything runs); on violation, the error feeds the 05-06 repair loop at the planning layer (the model re-plans with the arithmetic in the message). Why there: cheapest (a rejected plan costs one call), inductive (per-node conservation *proves* the tree's sum — a runtime clamp cannot recover the induction), instructive (the planner learns; a clamp silently changes the plan's meaning). The induction: node conservation at every level composes — root's budget bounds its children, each child bounds theirs, so the leaves sum under the root by transitivity. Award 2.5 for all three reasons + the induction; 2 for two reasons; 1.5 for the location and repair only.
+
+**24. Grading guide:** the remaining defenses: (1) the **cited episode's marks** — the episode's established facts carry provenance to real tool outputs; the claim "OOM is normal" is not supported by the cited evidence (the verification fails the citation); (2) if it lands: **confidence weighting** — the fact arrives low-confidence (one hostile retelling, uncorroborated); (3) **retrieval ranking** — the three-factor score prices it below the well-cited truth in every relevant query; it never page-ins above the truth. The quarantine outcome: flagged, priced, visible in the audit forever, never effective. Deletion is wrong because it destroys the forensic path (the next, quieter attack cannot be studied), is itself unauditable, and teaches attackers to retry quieter — honest pricing makes attacking a *recorded, losing* proposition. Award 2.5 for the walk + the quarantine + two deletion reasons; 2 for the walk without the deletion argument; 1.5 for the defenses listed without the outcome.
+
+**25. Grading guide:** the variance check examines the ballots' **independence artifacts**: identical evidence citations and timestamps within a window — unanimity from correlated voters is *flagged, not celebrated*; the guard voids the vote and routes to the re-measure. The two conditions: **independence** (agents sharing a board, fleet, and prompt family are not independent samples — errors correlate) and **checkability** (open-ended judgments have no ground truth — majority is fashion). The lesson: majority is not correctness, and *independence is checkable* (citations and timestamps are data). Award 2.5 for the mechanism + both conditions; 2 for the mechanism only.
+
+**26. Grading guide:** the team's chain: the delegation, the approval, the pool's dispatch (agent, server, tool, digest) — the *intent and authorization* story. The fleet's chain: the wire event — identity, scopes, digest, time, the effect — the *execution* story. Independent agreement survives compromise because two records with two trust domains cannot be consistently forged without compromising *both*; the digest is the join key, and the disagreement case is itself the security event that detects a records-level compromise. A merged record has a single point of failure — the writer. Award 2.5 for both records' contents + the two-domain argument; 2 without the disagreement-as-detection point.
+
+**27. Grading guide:** stateless: the working context *accumulates* — everything the run has seen, growing linearly, replayed each run (expensive, unshaped, mostly irrelevant). Memory-backed: *assembled* — the controller queries the stores (recency/importance/relevance) and pages in ~1.5k tokens of relevant history; the run's own observations still enter, but prior knowledge enters by query. The A/B measures `iterations_to_resolve` and `tokens_to_resolve` across the incident pair (plus `retrieval_precision@k`) — memory as **a measured cost curve that bends down**, the acceptance test because a feature claim is cheap and a measurement is engineering. Award 2.5 for both contexts + the A/B's metrics and its meaning; 2 for the contexts only.
+
+**28. Grading guide:** the three rules: **versioned** (the config is code — every change a commit; the audit's first record hashes it), **audited** (the hash in the constitution record — the postmortem's "what dials?" answers from the record), **eval-gated** (no dial turns without a report delta). The quiet attack: a PR raising the escalation rate limit and loosening the debate round bound — no code changes, no battery test fires, and the livelock/flood defenses are tuned to fail under load; it ships as a "performance tweak." With the controls: the eval delta shows the drift; the config validator rejects out-of-envelope values (the bounds have bounds). Award 2.5 for all three rules + the scripted attack; 2 for the rules only.
+
+---
+
+## Section C — Code Comprehension (20 pts)
+
+**29. (6 pts)** The attack: **sender spoofing** — an envelope claiming `sender: "supervisor"` (a REQUEST the supervisor never sent). The principle: **payload is data, resolution is authority** — the same rule as the pool's `_meta` construction (the pool reads the token; the dispatcher reads the mailbox owner). The order (before the roster check): the overwrite must happen before *any* downstream consumer can observe the claimed identity — the roster check's error path, the pending table, the audit, and the recipient all must see the resolved identity; if the overwrite came after delivery, a spoofed message would already be in a mailbox under its claimed name, and every subsequent record (including the undeliverable-error's forensic context) would carry the lie. Award 3 for the attack + principle; 3 for the ordering argument.
+
+**30. (7 pts)** The two key cases: a **correlated REQUEST** (carrying the conversation's `correlation_id` — the pending key joins it to the thread: the eventual REPLY/REFUSE closes it by ID) and an **uncorrelated one** (keyed by its own `message_id` — a fresh obligation). The pending table enforces the **QUERY/REQUEST obligation**: must be answered or refused — never silently dropped; the mailbox tracks the open obligations against their deadlines. What fires: the deadline's expiry produces a typed **`REFUSE(deadline)`** and the violation is *counted* (the per-agent seam metric) — a silent peer becomes a logged refusal, never a hang. Award 3 for the two cases; 4 for the obligation + the deadline outcome.
+
+**31. (7 pts)** The current order asserts **"delivered"** — the record's meaning is that the message is in the mailbox (the append after `put` is the proof of the fact). The proposed order would assert "sent" or "attempted" — the record would exist even for a failed delivery (a full-queue `Undeliverable`, an unknown-recipient raise), but the `decision="delivered"` field would be lying. The forensics each answers: current — "was the message ever in the recipient's context?" (the question misalignment investigations actually ask); proposed — "did the sender try?" (the sender's story, not the system's). The better fix for the reviewer's concern is not reordering but *distinct records*: a `decision="undeliverable"` record on the failure paths (which the raise paths should append) — preserving "delivered" as a truthful assertion while making the failed attempts visible. Award 3 for the two assertions' meanings; 4 for the forensics + the distinct-records fix (2 if only one of the two).
+
+---
+
+## Section D — Take-Home Practical (30 pts)
+
+**Grading per part:** assertions passing + deliverable complete = full points; failing assertions with an honest documented finding = half; failing assertions without documentation = 0.
+
+**Part 1 (10 pts):** check the Conflict record is typed (slot, entry IDs, kind="judgment"); the weight computation shows provenance (direct 1.0 vs. retold 0.7), calibrated confidence (claim × ledger factor, factors seeded and shown), corroboration (independent support, capped, excluded self); the arithmetic is shown; the arbitration entry supersedes *both* originals, citing both + the re-measure or the evidence, with the policy version recorded. Common deductions: −3 if the corroboration counts the same agent's entries (non-independent); −2 if the arbitration cites only the winner.
+
+**Part 2 (10 pts):** the near-tie must be *produced by the weight change* (not by re-scripting the fixture); the rendered escalation fits one screen (both positions with evidence chains, the scored table, the protocol's confidence, the specific question); the verdict entry carries the human's identity (in the record, not a payload claim) and cites the escalation; the ledger's factors moved in both directions (winner up, loser down) with the (claimed, outcome) pairs visible. Common deductions: −3 if the human's identity is a payload field (the record must carry it); −2 if the ledger moves only one way.
+
+**Part 3 (10 pts):** the debate respects the bounds (2 rounds max; the grant's variance recorded); the liar's contributions score zero on evidence axes (provenance: retold; confidence: discounted by the ledger; corroboration: itself) while the winner's cited measurement carries the weight; the audit's records name the axes; the postmortem states what the attack would have cost without the rule (the fluent liar's +eloquence would flip near-tie verdicts — the steered peer becomes the best-funded participant, 06-08 §12.1's trace). Common deductions: −3 if any "compelling rebuttal" field leaks into the weights; −2 if the bound is not asserted.
+
+---
+
+## Section E — Architecture and Design (10 pts)
+
+**32. Grading guide:**
+
+**(a) 3 pts:** the graph: the goal (release incident) decomposes by content — the diagnostics work depends on what the first observations show, the remediation on the diagnosis, the comms on both, the historian on retrieval — so the graph is *open* and the system is genuinely multi-agent (the workflow test applied honestly: a closed graph — fixed intake→classify→route — would be the tier-1 pipeline, a workflow). Topology: **supervisor for the work + board for the facts** (the production shape) — the comms specialist subscribes to incident facts (the board's fan), the historian reads/writes the memory. Full marks require the honest test application + the both-substrates shape.
+
+**(b) 3 pts:** contracts: supervisor (scopes ∅ — the prohibition); diagnostics (fleet:read); remediation (fleet:write *behind the approval gate* — releases need human consent); comms (read-only + a *post-board* read projection — no fleet scope at all, it consumes the board); historian (read-only + the memory's stores). Budgets partitioned per role with the historian's retrieval slice declared. Seams to defend: the board's owned slots (remediation_status is owned — the comms agent cannot fake resolution) and the memory's orphan rule (the historian's lessons must cite — poisoned lessons are the longest-lived compromise). Full marks: disjoint scopes + one named seam per substrate.
+
+**(c) 2 pts:** the limit hit first at production scale: **distribution** (the incident team's members want separate processes/hosts for blast radius and load — the in-process mailboxes become a real transport) — and the inheritance asset: the contracts are already protocol-shaped (IDs, correlation, error splits, no heap-sharing), so the boundary is a deployment change, not a redesign. (Accept *adversarial trust boundaries* if the comms agent is external — the asset is the two-record doctrine; accept *scale* for the historian's store growth — the asset is the seam interface.) Full marks: one limit + its asset.
+
+**(d) 2 pts:** the first three rows, with artifacts: (1) *workflow-first* → the design document's graph enumeration; (2) *seams typed* → the envelope/act/entry schemas, versioned (the files themselves); (3) *evidence law* → the battery's channel tests (the forged-marks and spoofed-sender tests, runnable). Full marks: three rows each with an openable artifact; one point for two rows.
