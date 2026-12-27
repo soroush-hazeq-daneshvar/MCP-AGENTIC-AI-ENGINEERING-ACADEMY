@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-response-team"
+version = "0.1.0"
+description = "Season 06 project: the Fleet Incident Response Team — a multi-agent system (no framework) over the Season 03/04 fleet."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+fleet-response-team = "fleet_response_team.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleet_response_team"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
