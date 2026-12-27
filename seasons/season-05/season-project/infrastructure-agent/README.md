@@ -53,6 +53,19 @@ make demo                     # the control transcript (scripted)
 | `audit.py` | The hash-chained AuditChain (04-08's schema, agent-side) | 05-03, 04-08 |
 | `cli.py` | The CLI: `build_runtime` (the wiring) + the demo | 05-10 |
 
+## Lesson ↔ project naming map
+
+The lessons name the concepts; the project names the code. Two
+differences to know before cross-reading:
+
+| The lesson (05-03) says | The project (`runtime.py`) says |
+|---|---|
+| `GOAL_ACHIEVED` (the success terminal) | `GOAL_COMPLETE` |
+| four termination conditions (05-03's core set) | seven: the four, plus `LOOP_DETECTED` (05-08), `BUDGET_EXHAUSTED` (05-09), and `ESCALATED` (05-07's abort-on-denied-write policy: when a gated write is refused and the run's policy says abort rather than feed the refusal back) |
+
+The labs' in-notebook enums are per-lab teaching simplifications; the
+project is the canonical implementation.
+
 ## The test suite
 
 | File | What it proves |
