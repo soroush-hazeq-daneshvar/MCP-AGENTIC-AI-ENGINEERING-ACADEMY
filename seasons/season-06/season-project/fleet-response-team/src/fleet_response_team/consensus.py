@@ -40,10 +40,15 @@ def detect_conflicts(view: dict[str, list[BoardEntry]],
 
 def classify(entries: list[BoardEntry]) -> Literal["measurement", "judgment"]:
     """Routing: quantities about the same object → the re-measure;
-    interpretations → the protocol."""
+    interpretations → the protocol. The object is the host/service
+    token (the first host-like word), not the claim's third word."""
     if all(any(w in e.claim.lower() for w in QUANTITY_WORDS) for e in entries):
-        objects = {e.claim.split()[2] if len(e.claim.split()) > 2 else e.claim
-                   for e in entries}
+        def the_object(claim: str) -> str:
+            for word in claim.split():
+                if word.startswith("host-") or word.startswith("service-"):
+                    return word
+            return claim
+        objects = {the_object(e.claim) for e in entries}
         if len(objects) == 1:
             return "measurement"
     return "judgment"
