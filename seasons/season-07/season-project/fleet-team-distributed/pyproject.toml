@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-team-distributed"
+version = "0.1.0"
+description = "Season 07 project: the Fleet Incident Response Team v2 — distributed, across processes and a simulated trust boundary."
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+fleet-team-distributed = "fleet_team_distributed.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleet_team_distributed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
