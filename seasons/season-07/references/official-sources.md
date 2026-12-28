@@ -1,6 +1,6 @@
 # Season 07 — Official Sources
 
-> Season 07 reference · Verification date: **2026-12-28** · Protocols verified directly: the **MCP 2026-07-28 transports** (stdio, Streamable HTTP) and the **A2A v1.0 enterprise page** · Papers verified on **arXiv, 2026-12-28** (via the official export API — identifiers, titles, authorships, and abstracts confirmed) · SDK pin: **none** — the season uses no SDK, no broker, no framework
+> Season 07 reference · Verification date: **2026-12-28** · Protocols verified directly: the **MCP 2026-07-28 transports** (stdio, Streamable HTTP) and the **A2A v1.0 enterprise page** · Papers verified on **arXiv, 2026-12-28** (via the official export API — identifiers, titles, authorships, and abstracts confirmed) · SDK pin: **none** — the season uses no SDK, no broker, no framework · The honest note: the season's "vendor" is our own process playing another owner — the machinery is real; the adversary is controlled
 
 ## 1. Verification protocol
 

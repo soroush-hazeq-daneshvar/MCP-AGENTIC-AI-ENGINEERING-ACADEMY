@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-07/lessons/07-08-cross-trust-authorization.md`
 **Lab:** `labs/season-07/lab-07-08-cross-trust-authorization.ipynb`
-**Est. total time:** 5–7 hours · **Stack:** Python 3.12, pydantic v2, pytest; the 07-07 machinery. Offline.
+**Est. total time:** 5–7 hours · **Stack:** Python 3.12, pydantic v2, pytest; the 07-07 machinery. Offline. The "vendor" throughout is our own process playing another owner (stated honestly in every artifact).
 
 ---
 

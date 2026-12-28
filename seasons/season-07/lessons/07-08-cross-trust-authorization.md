@@ -1,5 +1,7 @@
 # Chapter 07-08 — Cross-Trust Authorization
 
+> The honest note, riding the whole chapter: the season's "vendor" is **our own process playing another owner** — the authorization machinery (the mint, the anti-lattice, the gate, the elevation) is real and exercised in CI; the adversary is controlled. What changes at a real boundary: the key management, the TLS, the organizational consent.
+
 ```yaml
 chapter_code: "07-08"
 title: "Cross-Trust Authorization"
