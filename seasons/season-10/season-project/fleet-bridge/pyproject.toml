@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-bridge"
+version = "0.1.0"
+description = "Season 10 project: the bridge — the four adapters over the operational fleet, the hand-off's delivery, the bridged game-day's reconciliation."
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+fleet-bridge = "fleet_bridge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleet_bridge"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
