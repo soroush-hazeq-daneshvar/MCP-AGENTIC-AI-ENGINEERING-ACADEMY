@@ -1,6 +1,6 @@
 # Season 08 — Official Sources
 
-> Season 08 reference · Verification date: **2026-12-28** · Papers verified on **arXiv, 2026-12-28** (via the official export API — identifiers, titles, first authors, and abstracts confirmed; **zero wrong-ID catches this season**: every candidate resolved on the first query) · SDK pin: **none** — the season uses no SDK, no broker, no framework, no PyTorch, no numpy (the weights are pure Python)
+> Season 08 reference · Verification date: **2026-12-28** · Papers verified on **arXiv, 2026-12-28** (via the official export API — identifiers, titles, first authors, and abstracts confirmed; **zero wrong-ID catches this season**: every candidate resolved on the first query) · SDK pin: **none** — the season uses no SDK, no broker, no framework, no PyTorch, no numpy (the weights are pure Python) · The honest notes: the regions are simulated (the deterministic matrix), the liar is our own process (scripted), the tenants are fixtures, the weights are tiny — stated in every artifact
 
 ## 1. Verification protocol
 

@@ -1,7 +1,12 @@
 """The sharing's discipline: the tenant as principal (the SLA, the
 mint), the seam's gates (the authority, the data, the audit), the
 fairness queue (the deficit's arithmetic, the bounded wait), and the
-isolation's positive proof (the export's emptiness)."""
+isolation's positive proof (the export's emptiness).
+
+The honest note: the tenants are simulated principals (the fixtures'
+A and B, scripted and seeded) — the isolation machinery is real,
+battery-exercised; the production's contracts remain the fixture's
+honest limit."""
 from __future__ import annotations
 
 from pydantic import BaseModel

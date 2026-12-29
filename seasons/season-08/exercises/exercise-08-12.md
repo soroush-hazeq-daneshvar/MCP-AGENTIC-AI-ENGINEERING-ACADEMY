@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-08/lessons/08-12-the-third-manifesto.md`
 **Lab:** none (the doctrine chapter — the exercises are the doctrine's practice)
-**Est. total time:** 3 hours · **Stack:** Python 3.12, pydantic v2. Offline — the checklist's drill and the hand-off are the deliverables.
+**Est. total time:** 3 hours · **Stack:** Python 3.12, pydantic v2. Offline — the checklist's drill and the hand-off are the deliverables. The honest notes: the regions are simulated, the liar is scripted, the tenants are fixtures, the weights are tiny — the doctrine's own first law applies to the doctrine.
 
 ---
 

@@ -1,6 +1,11 @@
 """The unit suite — the contracts: the substrate, the latency
 machinery, the quorum, the vote, the tenants, the weights, the
-governance, and the composition's reconciliation."""
+governance, and the composition's reconciliation.
+
+The honest notes (riding the suite, as everywhere): the regions are
+simulated (the logical clock — the distance is accounting, never the
+sleep); the liar is our own process, scripted; the tenants are
+fixtures; the weights are tiny."""
 from __future__ import annotations
 
 import pytest

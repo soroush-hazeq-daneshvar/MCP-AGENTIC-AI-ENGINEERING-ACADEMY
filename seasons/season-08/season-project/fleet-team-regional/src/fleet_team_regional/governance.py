@@ -2,7 +2,11 @@
 three-legged gate (the eval, the battery, the k=3 reproducibility),
 the runtime's pin check (the drift's refusal), and the decay map's
 weights' entries. The policy is scale-free: the questions are the
-same at the kilobytes and the gigabytes."""
+same at the kilobytes and the gigabytes.
+
+The honest note: the governance is exercised on the tiny artifact
+(the kilobytes, the seconds' training) and stated for the real one —
+the unscripted scale remains the inherited limit, named."""
 from __future__ import annotations
 
 from pydantic import BaseModel

@@ -2,8 +2,9 @@
 hand-written backpropagation (the chain rule, line by line), the
 LoRA mechanics (the frozen base + the rank-2 adapter), and the
 canonical artifact (the digest's subject). Pure Python — no PyTorch,
-no numpy, no GPU. The honest note: the capability is a fixture; the
-pipeline's visibility is the purpose."""
+no numpy, no GPU. The honest note: the capability is a fixture (the
+synthetic data, the seeded functions); the pipeline's visibility is
+the purpose, and the scale's capability is never claimed."""
 from __future__ import annotations
 
 import json

@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-08/lessons/08-07-isolation-and-fairness.md`
 **Lab:** `labs/season-08/lab-08-07-isolation-and-fairness.ipynb`
-**Est. total time:** 4–6 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic.
+**Est. total time:** 4–6 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic. The tenants are simulated principals (the scripted bursts, the scripted leak attempts) — the isolation machinery is real; the production's contracts remain the fixture's honest limit.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-08/lessons/08-10-the-audited-weights.md`
 **Lab:** `labs/season-08/lab-08-10-audited-weights.ipynb`
-**Est. total time:** 4–5 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic.
+**Est. total time:** 4–5 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic. The honest note: the governance is exercised on the tiny artifact (the kilobytes) and stated for the real one — the questions are scale-free.
 
 ---
 
