@@ -87,3 +87,40 @@ Idempotency: running the playbook twice converges to the same state with **zero 
 **Grading guide:** 4 pts per channel (mechanism + trade-offs); 4 pts the rule (never in layers; runtime injection) with the STDIO spec fact quoted in substance.
 **Common traps:** "private registry makes baking safe"; metadata presented as risk-free; missing the STDIO-credentials fact entirely.
 **Lesson:** `seasons/season-04/lessons/04-09-packaging-containers-and-systemd.md` §4.2 Secrets never live in layers; §4.8 Credential delivery patterns.
+
+### Q10 — Reference answer
+
+**(a) The three packaging defects:**
+
+1. **The database password is baked into the image as `ENV`.** The `ENV MONITORING_DB_URL="postgres://monitor:${MONITORING_DB_PASSWORD}@…"` line stores the resolved credential in the image **configuration** — `docker inspect` prints it, the registry distributes it to everyone with pull access, and every container inherits it. An attacker or scanner reads the credential without touching a running pod.
+2. **`COPY . .` copies the whole build context** — `.git/`, local `.env` files, fixtures, anything un-gitignored — into the image, shipping workspace secrets and bloating layers; it also defeats layer caching (every source change invalidates all later layers).
+3. **The build toolchain ships in the runtime image**: `build`, pip caches, the source tree, and the wheel remain in the final image — a larger attack surface (compilers, the full dev layer), slower pulls, more CVEs for the scanner. (Also creditable: the floating `python:3.12-bookworm` tag — no digest pin, no reproducible rebuilds; and no `USER` — the container runs as root.)
+
+**(b) The two-stage rewrite:**
+
+```dockerfile
+# ---- builder: toolchain, source, the wheel build ----
+FROM python:3.12-bookworm@sha256:<digest> AS builder
+WORKDIR /app
+COPY pyproject.toml README.md ./
+COPY src/ ./src/
+RUN pip install --no-cache-dir build && python -m build --wheel /app
+
+# ---- runtime: the wheel's dependency closure only, non-root ----
+FROM python:3.12-slim-bookworm@sha256:<digest>
+RUN useradd --system --no-create-home mcp
+WORKDIR /app
+COPY --from=builder /app/dist/*.whl /tmp/
+RUN pip install --no-cache-dir /tmp/*.whl && rm /tmp/*.whl
+USER mcp
+EXPOSE 8000
+CMD ["python", "-m", "secure_monitoring_mcp"]
+```
+
+The **builder** stage holds `build`, the source, and the wheel build; the **runtime** stage holds the slim digest-pinned base, the installed wheel and its dependency closure, and a dedicated non-root user. The database URL is provided at **runtime** from the orchestrator's secret store — a Kubernetes `Secret` injected via `secretKeyRef` env, a Docker secret, or a vault sidecar — so the image carries no credential and is the same artifact across environments.
+
+**(c) Why both halves of the defense fail:** "the file is deleted at the end of the build" is false — `ENV` is not a build-time temp but an instruction written into the image **configuration** (the metadata shipped with every layer reference); it survives to the final image and is readable via `docker inspect` and the registry's config APIs regardless of what happens to the Dockerfile afterward. And "the registry is private" fails because private ≠ trust boundary: every developer, CI runner, and pull-credential holder reads the config; registries are breached and tokens leak (at which point image *history* hands over every past credential); and the value is additionally recoverable from **layer history** — `docker history --no-trunc` exposes build-step arguments, and a command-line `ARG` lands in the same history. The layer rule stands (§4.3): **secrets never enter layers or config; they are injected at runtime from the secret store.**
+
+**Grading guide:** (a) 3 pts per defect with the concrete consequence; (b) 4 pts the two-stage structure (builder = toolchain + source + wheel; runtime = slim base + wheel only), 3 pts digest pinning + non-root + runtime secret injection, 3 pts naming where the URL lives instead; (c) 3 pts the image-configuration truth, 2 pts layer history, 2 pts the private-registry argument.
+**Common traps:** "multi-stage hides the ENV" (config is per-image — the env must simply not exist); passing the secret as a build `ARG` (same history leak); "slim because smaller" without the toolchain-removal security point; forgetting `USER`.
+**Lesson:** `seasons/season-04/lessons/04-09-packaging-containers-and-systemd.md` §4.3 Secrets: the layer rule; §4.2 The two-stage build; §4.6 Digest pinning.

@@ -53,10 +53,10 @@ Four prior chapters are load-bearing for this season. Re-skim them before the ma
 
 | Prior lesson | Re-skim before | What to refresh |
 |---|---|---|
-| **01-04 — HTTP and Transport Fundamentals** — [`../season-01/lessons/01-04-http-and-transport-fundamentals.md`](../season-01/lessons/01-04-http-and-transport-fundamentals.md) | 04-06 | the SSRF first meeting: allowlist schemes/hosts, deny link-local/private ranges, never follow redirects blindly — Season 04 turns that paragraph into a full defense |
-| **01-05 — Concurrency and Async Models** — [`../season-01/lessons/01-05-concurrency-and-async-models.md`](../season-01/lessons/01-05-concurrency-and-async-models.md) | 04-07 | TOCTOU: the check-then-use window, and why check and use must be atomic or protected — the exact failure mode path containment closes |
-| **02-05 — Tools** — [`../season-02/lessons/02-05-tools.md`](../season-02/lessons/02-05-tools.md) | 04-05 | `tools/call`, `isError`, annotations as hints-not-security — the channels that injection and poisoning abuse |
-| **03-09 — Errors, Timeouts, Retries, Cancellation** — [`../season-03/lessons/03-09-errors-timeouts-retries-cancellation.md`](../season-03/lessons/03-09-errors-timeouts-retries-cancellation.md) | 04-03, 04-08 | the two error channels (tool vs protocol) — the layering the authorization chapter extends to HTTP 401/403 vs JSON-RPC codes |
+| **01-04 — HTTP and Transport Fundamentals** — [`../../season-01/lessons/01-04-http-and-transport-fundamentals.md`](../../season-01/lessons/01-04-http-and-transport-fundamentals.md) | 04-06 | the SSRF first meeting: allowlist schemes/hosts, deny link-local/private ranges, never follow redirects blindly — Season 04 turns that paragraph into a full defense |
+| **01-05 — Concurrency and Async Models** — [`../../season-01/lessons/01-05-concurrency-and-async-models.md`](../../season-01/lessons/01-05-concurrency-and-async-models.md) | 04-07 | TOCTOU: the check-then-use window, and why check and use must be atomic or protected — the exact failure mode path containment closes |
+| **02-05 — Tools** — [`../../season-02/lessons/02-05-tools.md`](../../season-02/lessons/02-05-tools.md) | 04-05 | `tools/call`, `isError`, annotations as hints-not-security — the channels that injection and poisoning abuse |
+| **03-09 — Errors, Timeouts, Retries, Cancellation** — [`../../season-03/lessons/03-09-errors-timeouts-retries-cancellation.md`](../../season-03/lessons/03-09-errors-timeouts-retries-cancellation.md) | 04-03, 04-08 | the two error channels (tool vs protocol) — the layering the authorization chapter extends to HTTP 401/403 vs JSON-RPC codes |
 
 Also load-bearing, lighter re-skims: **02-11 — Transports** (Origin validation, the `Mcp-*` header set — before 04-04) and **03-10 — Concurrency, State, Database Integration** (multi-worker `requestState` keys, the server-name audience claim — before 04-08 and 04-10).
 

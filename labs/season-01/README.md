@@ -159,5 +159,5 @@ the instructions in that README.
 
 ## 9. Where to go next
 
-- The season project: [`seasons/season-01/season-project/README.md`](../season-project/README.md) — `make install && make data && make test`, then a live run against Ollama.
+- The season project: [`seasons/season-01/season-project/README.md`](../../seasons/season-01/season-project/README.md) — `make install && make data && make test`, then a live run against Ollama.
 - The offline demo of the project needs no Ollama at all: `OPS_ASSISTANT_FAKE=1 make run`.

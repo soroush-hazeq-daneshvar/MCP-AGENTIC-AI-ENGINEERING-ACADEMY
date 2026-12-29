@@ -65,3 +65,48 @@ Each replica writes structured audit records (id, identity, method, args digest,
 **Grading guide:** 4 pts per-replica trade-off (accuracy scales with N, zero latency); 4 pts shared-store trade-off (accuracy, latency, dependency); 4 pts the fail-open/fail-closed decision *with justification per path*; 3 pts 429 + Retry-After + jittered backoff.
 **Common traps:** "fail-closed everywhere" without weighing read availability; "fail-open everywhere" on writes; jitter-free backoff after a 429.
 **Lesson:** `seasons/season-04/lessons/04-08-audit-trails-rate-limiting-resource-management.md` §4.10 Rate limiting across a fleet.
+
+### Q10 — Reference answer
+
+**(a) The two failure modes of call-driven refill:**
+
+1. **After idle, the bucket is empty — the returning client is starved.** Refill executes only inside the deny branch, so an idle minute performs zero refills: the legitimate client's first call back finds `tokens < 1.0` and is **rejected**, then must keep calling to earn tokens one `refill` step at a time. The bucket *should* be full (60 s × 5 tokens/s ≫ capacity 10); instead the client pays a rejection tax on return, and every 429 costs the server work while granting a fraction of a token. The mechanism: refill is coupled to call frequency, not elapsed time, so *time passing* — the thing the rate is denominated in — does nothing.
+2. **Under hammering, the attacker earns quota.** Every rejected call executes `self.tokens += self.refill`: at 1,000 rejected calls/second the bucket accrues ~5,000 tokens/s (capped at capacity 10), refilling **~1,000× faster than the configured 5/s sustained rate** — and each newly accrued token admits one request. The limiter converts request volume into refill credits: the more an attacker hammers, the more they get through. The deny branch *is* the attacker's refill pump.
+
+**(b) The corrected `allow()` — time-driven refill from elapsed monotonic time:**
+
+```python
+import time
+from typing import Callable
+
+
+class TokenBucket:
+    """Per-identity rate limiter: capacity burst, refill sustained rate."""
+
+    def __init__(self, capacity: int, refill_per_sec: float,
+                 clock: Callable[[], float] = time.monotonic) -> None:
+        self.capacity = capacity
+        self.tokens = float(capacity)
+        self.refill = refill_per_sec
+        self._clock = clock
+        self.last = clock()
+
+    def allow(self) -> bool:
+        now = self._clock()
+        elapsed = now - self.last              # monotonic: >= 0, no NTP jumps
+        self.last = now
+        self.tokens = min(self.capacity,
+                          self.tokens + elapsed * self.refill)
+        if self.tokens >= 1.0:
+            self.tokens -= 1.0
+            return True
+        return False                            # deny WITHOUT refill side effects
+```
+
+`time.monotonic()` is the right clock because the refill's correctness depends on elapsed never being negative or inflated: `time.time()` can jump backward (NTP correction — elapsed < 0, tokens *removed*) or forward (a jump grants a windfall), while the monotonic clock never goes backward, so refill is pure arithmetic on real elapsed time (§4.8's rule).
+
+**(c) Determinism via the injected clock:** the constructor takes `clock: Callable[[], float]`, so a test drives it with a fake and produces "60 seconds later" by **advancing the fake's value**, never by sleeping. A sleeping regression is slow (minutes of refill cost minutes of CI) and flaky under scheduler jitter ("after 1.0 s ≥ 4 tokens" fails on a loaded runner). The injected clock turns time into an *input*: the test asserts arithmetic — advance 60 s ⇒ tokens == capacity; the next `capacity` calls allowed; the next denied — instant, order-independent, reproducible. The same doctrine as the scripted reasoner and the seeded fixtures: nothing wall-clock-dependent in anything that must be deterministic (§9.1 is this exact fix).
+
+**Grading guide:** (a) 5 pts per mode with mechanism (idle ⇒ empty-bucket starvation + rejection tax; hammering ⇒ refill ∝ call rate, the attacker earns quota); (b) 8 pts the time-driven implementation (elapsed × refill, `min(capacity, …)`, no deny-branch refill) + 2 pts the monotonic argument; (c) 7 pts the injected-clock design + the slow/flaky-vs-arithmetic argument.
+**Common traps:** refilling inside the deny branch "as a fix" (still call-driven); `time.time()` "because it is simpler"; a test that sleeps and asserts approximate counts; forgetting `self.last = now` (elapsed grows without bound).
+**Lesson:** `seasons/season-04/lessons/04-08-audit-trails-rate-limiting-resource-management.md` §4.6 Rate limiting; §4.8 (the monotonic + injected-clock rules); §9.1 The correct token bucket.

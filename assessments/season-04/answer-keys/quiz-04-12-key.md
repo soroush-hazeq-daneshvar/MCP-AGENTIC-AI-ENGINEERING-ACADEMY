@@ -65,3 +65,32 @@ Operations monitoring asks "is the system healthy" (latency, error ratio, satura
 **Grading guide:** 4 pts the signal set (needs auth-failure rate by reason/source, injection counters, audit anomalies, 429 patterns — 1 each); 4 pts baselines and deviation-based thresholds; 4 pts the agreement argument with both divergence directions; 3 pts the reconciliation mechanism.
 **Common traps:** raw counts as thresholds; treating 429s as pure ops signals; no reconciliation of audit vs. metrics.
 **Lesson:** `seasons/season-04/lessons/04-12-observability-and-operations.md` §4.6 Security-monitoring signals; §4.9 When the trail and the telemetry disagree.
+
+### Q10 — Reference answer
+
+**(a) The `sys.stdout` wire-corruption risk:** in the **stdio** deployment, stdout belongs to the protocol — the host reads newline-delimited JSON-RPC frames from it. A `logging.StreamHandler(sys.stdout)` turns every log record into **stray bytes on the protocol stream**: the host's parser reads `2026-12-29 12:00:00 INFO listing hosts matching 'x'` where a JSON-RPC frame must be, and the session desynchronizes or dies. The SDK's safety net — diverting *flushed* stdout to stderr while serving — is not a guarantee: **block-buffered** output (a `print()` or a handler whose buffer has not flushed) can sit unflushed until interpreter exit, at which point it lands raw on the stream *after* the SDK's serving-time diversion no longer applies. The fix is the rule, not the exception: **stderr, always, on both transports** — `logging.StreamHandler(sys.stderr)` (or `MCPServer(log_level=…)` letting the SDK point the root handler at stderr). Over Streamable HTTP stderr is simply where logs belong; in stdio it is the only safe channel.
+
+**(b) The missing request-scoped fields and the corrected formatter:** the plain-text formatter emits timestamp/level/message with no correlation coordinates, so a log line cannot be joined to its trace span, its audit record, or its JSON-RPC pair — the trail and the telemetry cannot agree, and a divergence there is itself an incident (the season's binding discipline). The corrected design is **JSON to stderr** (one object per line) with request-scoped fields stamped by a `logging.Filter` (contextvars-based, the redaction filter's sibling from 04-06):
+
+- `ts` (ISO-8601), `level`, `logger`, `event`/`msg`
+- `jsonrpc_id` — the message's id (the specific JSON-RPC pair, matching the span's `jsonrpc.request.id`)
+- `mcp_method` (e.g. `tools/call`), `tool_name`
+- `request_id`/`trace_id`, `span_id` — the trace join keys
+- `principal`/`tenant` where authorized (never raw tokens)
+- `args_digest` — the payload's fingerprint (see (c)), never the payload
+
+With these, alerting queries and incident forensics are filters over structure, not regex archaeology, and the log line, the span, and the audit entry meet on `jsonrpc_id`/`trace_id`.
+
+**(c) The two problems with logging the raw `pattern`:** first, the **04-08 args-digest doctrine** — the audit trail records *what payload* without retaining it: the digest (a short fingerprint) is the join key that lets the log line, the audit record, and the tool result agree on "the same call" without the log becoming a data store for user input (retention, PII, and blast radius all shrink). Logging the raw argument makes the log a retention surface the audit design deliberately avoided. Second, **log injection through user-controlled content**: `pattern` arrives from the client; a value containing newlines, ANSI escapes, or crafted JSON-looking text corrupts the log stream's structure — with a JSON formatter, a raw f-string interpolation can break the record's parseability (a newline inside the message splits one record into two; crafted text can spoof fields in naive parsers). The corrected call logs the digest, never the payload:
+
+```python
+logger.info("tool call", extra={
+    "tool": "list_hosts",
+    "args_digest": args_digest({"pattern": pattern}),  # 04-08's digest
+    "jsonrpc_id": current_jsonrpc_id(),
+})
+```
+
+**Grading guide:** (a) 5 pts the stdout-owns-the-protocol mechanism (frames desynchronize) + 3 pts why the SDK's flushed-diversion is not a safety net (block buffering at interpreter exit) + 2 pts the stderr fix; (b) 4 pts the missing fields (jsonrpc_id/trace join keys, method/tool, principal) with the correlation-to-traces-and-audit argument + 4 pts the JSON-to-stderr formatter design (filter/contextvars, field list); (c) 4 pts the args-digest doctrine (retention/PII/blast radius) + 3 pts log injection (newline/structure corruption) + the corrected call.
+**Common traps:** "the SDK redirects stdout, so it is fine" (block-buffered output escapes the net); JSON formatter without request-scoped fields (structure without correlation); logging `pattern` "because logs are private" (logs are a retention surface and an injection target); `%(message)s` with raw user input in a JSON formatter.
+**Lesson:** `seasons/season-04/lessons/04-12-observability-and-operations.md` §4.1 JSON logs to stderr (the SDK rule, the stdout warning); §4.7 Request-scoped fields (the filter, the join keys); 04-08 §4.2 (the args digest).

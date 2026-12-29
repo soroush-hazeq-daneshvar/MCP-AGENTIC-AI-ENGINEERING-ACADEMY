@@ -65,3 +65,26 @@
 **Grading guide:** 5 control-mechanism points each are too generous; award 3 pts per control (mechanism 2, mapped attack 1) = 15; accept equivalent framings (sigstore, in-toto).
 **Common traps:** signatures described as "encrypting the image"; base pinning by tag; attestation confused with scanning.
 **Lesson:** `seasons/season-04/lessons/04-11-cicd-for-mcp-services.md` §4.8 Supply-chain controls and provenance.
+
+### Q10 — Reference answer
+
+**(a) The defect:** `trivy image --exit-code 0` tells trivy to **exit 0 regardless of findings** — the scan job therefore *always succeeds* while HIGH/CRITICAL vulnerabilities are merely printed to the log. The gate is decorative: the pipeline's `scan` stage passes on a fully vulnerable image and `deploy-production` proceeds. A gate that cannot fail is a report, not a gate. The corrected line:
+
+```yaml
+- trivy image --severity HIGH,CRITICAL --exit-code 1 $REGISTRY/mcp:$CI_COMMIT_SHA
+```
+
+`--exit-code 1` makes any HIGH/CRITICAL finding fail the job, which (with GitLab's default stage ordering) blocks the `deploy` stage from starting — the scan *blocks*, as a gate must. (Full credit also requires the tag fix from (b) to appear in the same line — scanning `:latest` scans whatever happens to be newest, not what this pipeline built.)
+
+**(b) The two consequences of `mcp:latest`:**
+
+1. **Provenance/reproducibility breaks:** `latest` is a mutable reference — it points at whatever was pushed most recently, so "what is deployed?" is unanswerable from the manifest (the audit trail's evidence chain — the args-digest discipline of 04-08, the image-digest discipline of 04-09 — breaks at the artifact boundary: the deployed artifact cannot be named). Two deploys of "latest" may be different images; an incident investigation cannot pin what ran.
+2. **Rollback becomes impossible:** you cannot roll back to a tag that means "whatever is newest now" — re-deploying `latest` after a bad push re-deploys the bad image. Rollback requires an *immutable* reference to the previously-good artifact.
+
+The correct scheme: **per-commit immutable tags** — build and push `mcp:$CI_COMMIT_SHA` (and/or the registry **digest** form `mcp@sha256:…`, the fully immutable reference), deploy exactly that reference, and pin deployment manifests to digest-or-commit-tag (04-09's rule: no `:latest` in deployment manifests; third-party bases digest-pinned).
+
+**(c) The argument for a distinct security stage:** **fail-closed separation** — a security failure must block build and deploy *as a class*. Mixed into the `test` stage, a red security test is absorbed by the same culture that absorbs "known flaky" feature tests: it gets retried, skipped, or mentally filed as noise, because unit tests fail for many reasons that are not findings. A distinct stage has its own name in the pipeline UI; its red is a *finding*, not flakiness — and it orders the economics: the cheap, high-signal security proof runs before the expensive build/scan/deploy stages spend their cost. What it must still guarantee to earn that separation: the battery is **offline and deterministic** (no network, no sleeps, no flakiness — a flaky security test trains the team to ignore the one signal that gates attacks), and it produces **one red signal per blocked attack** — each test maps to a named attack from the season (injection → the write gate; SSRF → the range denial; traversal → path containment) and fails with a message naming that attack, so the pipeline's red output reads as a security report (§4.7's thesis: a flaky feature test costs a re-run; a flaky security test costs the team's trust in the gate).
+
+**Grading guide:** (a) 4 pts the `--exit-code 0` mechanism (always-succeed ⇒ decorative gate) + 5 pts the corrected `--exit-code 1` line (with the tag fix); (b) 4 pts provenance (unanswerable "what is deployed", broken evidence chain) + 5 pts rollback (mutable reference cannot be rolled back) + the per-commit-SHA/digest scheme; (c) 4 pts the fail-closed separation argument (the flaky-culture absorption) + 5 pts what it must guarantee (offline, deterministic, one-red-signal-per-attack).
+**Common traps:** "the scan still logs findings, so it works" (logging ≠ blocking); fixing the exit code but keeping `latest`; "security tests are just tests" (the separation is the point); a security stage that sleeps or needs the network (forfeits the separation it is asking for).
+**Lesson:** `seasons/season-04/lessons/04-11-cicd-for-mcp-services.md` §4.4 The scan as a gate (`--exit-code 1`); §4.6 Tagging and provenance (per-commit tags, digests); §4.7 The security battery's stage (fail-closed separation, one red signal per attack).

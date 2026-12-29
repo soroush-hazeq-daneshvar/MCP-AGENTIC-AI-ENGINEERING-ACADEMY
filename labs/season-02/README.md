@@ -82,18 +82,22 @@ connection, or any LLM to complete them.
 
 | # | Notebook | What it teaches |
 |---|----------|-----------------|
-| 02-01 | `lab-02-01-protocol-models.ipynb` | Wire models: `JSONRPCRequest`, `_meta` validation, `resultType`, error catalog (`-32022`, `-32021`). |
-| 02-02 | `lab-02-02-transports.ipynb` | Transport framing: `InMemoryTransport` pairs, `StdioTransport` pipes, newline-delimited JSON. |
-| 02-03 | `lab-02-03-server-discover.ipynb` | `server/discover`: supported versions, capabilities, extensions (tasks), serverInfo, cache hints. |
-| 02-04 | `lab-02-04-tools.ipynb` | `tools/list` + `tools/call` on all six tools; `isError` semantics; `readOnlyHint` annotations; `structuredContent`. |
-| 02-05 | `lab-02-05-versioning.ipynb` | Dual-era mode: modern per-request `_meta` vs legacy `initialize` handshake; `-32022` retry flow; era detection. |
-| 02-06 | `lab-02-06-resources-prompts.ipynb` | Resources: list, read, RFC 6570 template; subscriptions/listen; prompts: list, get with arguments. |
-| 02-07 | `lab-02-07-progress-cancellation.ipynb` | `progressToken` → `notifications/progress`; `notifications/cancelled` on stdio; stream-close on HTTP. |
-| 02-08 | `lab-02-08-logging.ipynb` | Per-request `io.modelcontextprotocol/logLevel`; `notifications/message` (deprecated, taught for interop); stderr logging. |
-| 02-09 | `lab-02-09-mrtr.ipynb` | Multi Round-Trip Requests: `InputRequiredResult`, elicitation form, requestState sealing, retry with `inputResponses`. |
-| 02-10 | `lab-02-10-tasks.ipynb` | Tasks extension: `tools/call` returns a task handle; `tasks/get` polling state machine; `tasks/update` input. |
-| 02-11 | `lab-02-11-streamable-http.ipynb` | Streamable HTTP transport: asyncio server + httpx client, SSE parsing, header validation, 404/400 semantics. |
+| 02-03 | `lab-02-03-mcp-messages.ipynb` | MCP messages and the `_meta` envelope: request/response/notification wire models, `resultType`, the error catalog (`-32022`, `-32021`). |
+| 02-04 | `lab-02-04-lifecycle-and-negotiation.ipynb` | Lifecycle and version negotiation: `initialize` handshake, capability negotiation, the era model, dual-era behavior. |
+| 02-05 | `lab-02-05-tools.ipynb` | `tools/list` + `tools/call`; `isError` semantics; annotations; `structuredContent`. |
+| 02-06 | `lab-02-06-resources-and-templates.ipynb` | Resources: list, read, RFC 6570 templates; subscriptions; prompts and argument completion. |
+| 02-07 | `lab-02-07-prompts-and-completions.ipynb` | Prompts: listing, getting with arguments; `completion/complete` reference types. |
+| 02-09 | `lab-02-09-mrtr-and-client-features.ipynb` | Multi Round-Trip Requests: `InputRequiredResult`, elicitation, requestState sealing, retry with `inputResponses`; client features. |
+| 02-10 | `lab-02-10-progress-cancellation-tasks.ipynb` | `progressToken` → `notifications/progress`; cancellation; the Tasks extension (`tasks/get` polling). |
+| 02-11 | `lab-02-11-transports-stdio-and-http.ipynb` | Transports: stdio framing and the Streamable HTTP shape (asyncio server + httpx client, SSE parsing, header validation). |
+| 02-12 | `lab-02-12-interoperability-harness.ipynb` | The interoperability test harness: the raw server exercised as a spec-conformance suite. |
 
+> Chapters 02-01, 02-02, and 02-08 have no notebook by design (see the
+> season README's chapter table): 02-01 and 02-02 are the protocol's
+> conceptual foundation (exercises + the season project carry them),
+> and 02-08's logging material (deprecated per SEP-2577) is taught
+> with explicit flags inside the other labs.
+>
 > **Note on lab-02-11:** This lab spawns local subprocesses and binds
 > localhost ephemeral ports (no external network). If your environment
 > restricts loopback binding, the in-memory transport path covers

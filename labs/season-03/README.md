@@ -97,12 +97,13 @@ Inspector walkthrough (`npx` for the Inspector UI).
 | `lab-03-03-resources-templates-subscriptions.ipynb` | Resources, URI templates, subscriptions | same | ✅ in-process |
 | `lab-03-04-prompts-and-completions.ipynb` | Prompts and completions | same | ✅ in-process |
 | `lab-03-05-structured-outputs.ipynb` | Structured tool outputs | same | ✅ in-process |
-| `../seasons/season-03/season-project/k8s-status-mcp/` | TypeScript SDK v2 (Zod, Standard Schema) | Node 22+ | ✅ local |
-| `../seasons/season-03/season-project/logsearch-mcp/` | Rust SDK (`rmcp`) | rustup | ✅ local |
+| `../../seasons/season-03/season-project/k8s-status-mcp/` | TypeScript SDK v2 (Zod, Standard Schema) | Node 22+ | ✅ local |
+| `../../seasons/season-03/season-project/logsearch-mcp/` | Rust SDK (`rmcp`) | rustup | ✅ local |
 | `lab-03-08-client-engineering.ipynb` | Client engineering, lifecycle modes | Python + `mcp[cli]` 2.4.0 | ✅ in-process |
 | `lab-03-09-errors-timeouts-retries.ipynb` | Errors, timeouts, cancellation | same | ✅ in-process |
 | `lab-03-10-database-backed-tools.ipynb` | DB-backed tools, lifespan state | same (+ sqlite) | ✅ sqlite |
 | `lab-03-11-testing-and-inspector.ipynb` | Testing, debugging, Inspector | same (+ `npx`) | ✅ (Inspector is localhost UI) |
+| `lab-03-12-multi-server-composition.ipynb` | Multi-server composition: namespacing, selection, budgets | same | ✅ in-process |
 | Season project | Multi-server patterns, SDK comparison | the three Python packages | ✅ in-process demo |
 
 Lab notebooks 06–07 are the TypeScript and Rust fleet servers (below) —
@@ -111,14 +112,14 @@ members (the SDK comparison chapter 12 pulls all of them together).
 
 ### TypeScript lab / fleet server
 
-[`k8s-status-mcp/`](../seasons/season-03/season-project/k8s-status-mcp/) — the
+[`k8s-status-mcp/`](../../seasons/season-03/season-project/k8s-status-mcp/) — the
 TypeScript SDK v2 (`@modelcontextprotocol/server` 2.6.0): tools with
 Zod schemas through Standard Schema, the same fleet data story. Its
 README is the entry point; `npm install && npm test` runs its suite.
 
 ### Rust lab / fleet server
 
-[`logsearch-mcp/`](../seasons/season-03/season-project/logsearch-mcp/) — the Rust SDK
+[`logsearch-mcp/`](../../seasons/season-03/season-project/logsearch-mcp/) — the Rust SDK
 (`rmcp` 3.16.0): `#[tool_router]`/`#[tool]` macros, schemars-generated
 JSON Schema 2020-12, the logsearch half of the fleet. Its README is
 the entry point; `cargo test` runs its suite.

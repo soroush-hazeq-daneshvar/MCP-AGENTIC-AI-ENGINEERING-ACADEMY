@@ -65,3 +65,36 @@ Policy: (1) **Argv-only execution** — `subprocess.run([BIN, *args], shell=Fals
 **Grading guide:** 4 pts per boundary (what it isolates / what it misses / when it fits); 3 pts the defense-in-depth argument with distinct failure modes per layer.
 **Common traps:** "containers are VMs"; "AST filtering is enough"; treating processes as isolation without addressing the shared-user problem.
 **Lesson:** `seasons/season-04/lessons/04-07-sandboxing-and-access-control.md` §4.5 Container sandboxing; §4.7 Least privilege as architecture.
+
+### Q10 — Reference answer
+
+**(a) Two attacks that pass the string guard:**
+
+1. **Parent-relative escape via `..`:** `name = "../etc/passwd"`. The join yields `/srv/mcp-data/../etc/passwd`; `str()` keeps the literal `..` (no normalization on construction), the prefix check `"/srv/mcp-data/../etc/passwd".startswith("/srv/mcp-data")` is **True**, and the OS resolves the `..` at open time — `/etc/passwd` is read. The comparison inspects the *unresolved string*, while the kernel opens the *resolved path*.
+2. **Prefix-confusion via a sibling directory:** `name = "../mcp-data-backup/creds"`. The lexical prefix `/srv/mcp-data` matches (`"/srv/mcp-data-backup/..."` starts with `"/srv/mcp-data"`), but the filesystem target `/srv/mcp-data-backup/creds` is a *different directory* outside the root. `startswith` compares characters, not path-tree containment: it accepts any string whose opening characters match, including paths inside sibling directories whose names share the prefix. (Equally creditable: the **symlink** form — a symlink planted inside the root pointing at `/etc`, so `name = "link/passwd"` contains no suspicious characters at all and the escape happens in the filesystem, not the string.)
+
+**(b) The corrected containment check (resolve, then verify, then open the resolved path):**
+
+```python
+from pathlib import Path
+
+from mcp.server.mcpserver.exceptions import ToolError
+
+DATA_ROOT = Path("/srv/mcp-data").resolve(strict=True)
+
+@mcp.tool()
+def read_report(name: str) -> str:
+    """Read one report file from the data root."""
+    candidate = (DATA_ROOT / name).resolve(strict=True)  # follows symlinks, collapses ..
+    if not candidate.is_relative_to(DATA_ROOT):          # containment AFTER resolution
+        raise ToolError("path escapes the data root")    # the escape signal
+    return candidate.read_text()
+```
+
+The exception that signals an escape is the **`ToolError` raised by the explicit containment check** — the check itself returns `False` and the handler converts it into the tool error the client sees. The check must happen **after** resolution because resolution is what collapses `..` segments and follows symlinks into the path the OS will *actually open*; checking the unresolved string verifies a fiction. And the file must be opened **via the resolved path** — checking one path and opening another re-opens the TOCTOU race a symlink swap exploits (04-07's rule 4: check the resolved path, open the resolved path).
+
+**(c) Why the denylist is weaker:** a lexical denylist enumerates *spellings*, not *paths*. It catches `"../etc/passwd"` but not the forms the list omits — a `..` expressed through an encoding any upstream layer decodes after the check, doubled forms (`....//`) that survive a naive strip, and above all the **symlink** attack, which contains no `..`, no absolute path, and no `~` — the name is innocent and the escape happens in the filesystem. Resolve-then-verify is stronger because it asks the *kernel* "what path will this actually open?" and compares that answer to containment over the same resolved coordinates: every attack from (a) reduces at resolution time to a path either inside or outside the root, and the check sees the truth. Denylists fail forward (each new spelling needs a new rule); resolve-then-verify fails closed (anything outside the resolved root is refused, by construction).
+
+**Grading guide:** (a) 5 pts per attack — mechanism + concrete value + why the string check misses it (parent-relative, prefix-confusion, or symlink; two required, distinct mechanisms). (b) 6 pts the `resolve` + `is_relative_to` pattern with the open-on-resolved-path point; 2 pts naming `ToolError` as the escape signal; 2 pts the after-resolution argument. (c) 5 pts denylist-as-spellings vs resolution-as-kernel-truth, with at least one (a) attack shown to bypass a plausible denylist.
+**Common traps:** keeping the prefix check "because the root is fixed"; claiming `startswith` catches the sibling-directory form; `resolve()` after the containment check; opening the unresolved candidate.
+**Lesson:** `seasons/season-04/lessons/04-07-sandboxing-and-access-control.md` §4.2 Path containment (the resolve-then-verify ladder, rule 4).
