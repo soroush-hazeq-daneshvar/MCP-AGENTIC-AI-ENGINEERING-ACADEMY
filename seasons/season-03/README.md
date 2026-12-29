@@ -1,6 +1,6 @@
 # Season 03 — Professional MCP Server Engineering
 
-> **Status:** in production · **Chapters:** 12 · **Estimated effort:** ≈ 75 h of chapters + 12–16 h project + 2–4 h exam · **Primary languages:** Python, TypeScript, Rust
+> **Status:** complete — produced, validated, reviewed, approved (2026-12-21) · **Chapters:** 12 · **Estimated effort:** ≈ 75 h of chapters + 12–16 h project + 2–4 h exam · **Primary languages:** Python, TypeScript, Rust
 > **Prerequisites:** Season 02 complete — especially 02-04 (lifecycle and negotiation), 02-05 (tools), 02-09 (MRTR), 02-11 (transports). You must have built the Raw MCP server and client by hand before this season makes sense.
 > **Pinned SDK versions (verified 2026-12-21):** Python `mcp` **2.4.0** · TypeScript `@modelcontextprotocol/server` / `client` **2.6.0** · Rust `rmcp` **3.16.0**. Labs record these at install time.
 > **Target revision:** MCP `2026-07-28`, with the `2025-11-25` legacy path taught wherever the SDKs serve it (which they all do, differently — that difference is a chapter).

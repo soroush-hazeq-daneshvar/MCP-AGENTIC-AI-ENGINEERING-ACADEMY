@@ -2,7 +2,9 @@
 
 *MCP & Agentic AI Engineering Academy — the multi-agent season*
 
-**Status: in production.** Season 05 built one agent (the loop, the gates, the
+**Status: complete** — produced, validated, reviewed, approved (2026-12-27).
+
+Season 05 built one agent (the loop, the gates, the
 budgets); Season 06 builds **systems of agents**: orchestration topologies,
 inter-agent communication, shared state, memory, and — the discipline that
 keeps it honest — **evaluation**. Same rule as every season: **no frameworks**

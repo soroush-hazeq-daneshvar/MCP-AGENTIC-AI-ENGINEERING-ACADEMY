@@ -12,11 +12,11 @@ S01 Foundations ──► S02 MCP Spec ──► S03 MCP Server Eng ──► S0
                         │             (S04 hardens S03 servers  │
                         │              reused by later agents)   │
                         ▼                                        ▼
-              S05 Agent Fundamentals ──► S06 Advanced Agents ──► S07 Frameworks
+              S05 Agent Fundamentals ──► S06 Advanced Agents ──► S07 Distributed & Trust
                                                                     │
                     ┌───────────────────────────────────────────────┘
                     ▼
-        S08 MCP + Agent Integration ──► S09 Multi-Agent Systems ──► S10 Production + CAPSTONE
+        S08 Regional Fleets ──► S09 Operational Fleet ──► S10 The Bridge (real events)
 ```
 
 **Hard dependencies**
@@ -27,11 +27,13 @@ S01 Foundations ──► S02 MCP Spec ──► S03 MCP Server Eng ──► S0
 | S02 | S03 | Full lifecycle, capability negotiation, transports — SDKs are taught as implementations of it |
 | S03 | S04 | Working servers to harden, deploy, and observe |
 | S01+ S04 | S05 | The hand-built tool loop (01-14) becomes the agent loop; secured servers are its tools |
-| S05 | S06 | The loop, bounded autonomy, HITL concepts |
-| S05+S06 | S07 | Frameworks are evaluated against primitives you already built by hand |
-| S02+S03+S06 | S08 | MCP clients inside agent runtimes; multi-server patterns |
-| S08 | S09 | Delegation and MCP boundaries at multi-agent scale |
-| S09 | S10 | The supervisor skeleton becomes the production capstone |
+| S05 | S06 | The loop, bounded autonomy, HITL concepts; the single-agent machine |
+| S06 | S07 | The in-process multi-agent system: envelopes, the board, the pool — every contract protocol-shaped so the process boundary is a deployment change, not a redesign |
+| S07 | S08 | The distributed team across the boundary; its manifesto's four named limits (latency, Byzantine inheritance, single-simulator tenancy, implied weights) are what S08 pays |
+| S08 | S09 | The regional fleet with its paid limits; the third manifesto's four assignments (real drills, threat maintenance, contracts, training governance) are what S09 pays |
+| S09 | S10 | The operational fleet, its harnesses; the fourth manifesto's inheritance (the four realities: the first drill, the first re-pricing, the first counsel walk, the first audit) are what S10 bridges |
+
+**The arc (S06–S10):** one narrative with an explicit inheritance discipline — each season's manifesto names the honest limits the next season pays. A2A, multi-server agents, and framework positioning are covered in S05–S06 (the raw fleet bridge speaks S02's protocol to multiple servers; A2A in the glossary and handoff material) rather than as the retired plan's separate season.
 
 **Soft dependencies (parallel-safe):** S02 requires only S01 (not S03+); S05 requires only S01 conceptually but is sequenced after S04 so agents consume secured servers.
 

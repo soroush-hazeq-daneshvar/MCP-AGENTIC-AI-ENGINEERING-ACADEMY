@@ -1,6 +1,7 @@
 # Season 10 — The First Real Events: The Harnesses Meet the Realities
 
 > The MCP & Agentic AI Engineering Academy — Season 10 · Verification date: **2026-12-29** · Prerequisites: Seasons 01–09 (the operational fleet, the fourth manifesto's inheritance)
+> **Status: complete** — produced, validated, reviewed, approved (2026-12-29).
 
 Season 09 closed with the harnesses ready and the four realities named as the next curriculum: **the actual production weather's first drill, the actual adversary's first re-pricing, the actual law's first counsel walk, the actual scale's first audit.** Season 10 builds the **bridge**: the four adapters through which the real events enter the academy's forms — the live drill connector (the S09 harness's method, translated to the real environment's interface — the FIS mapping, fetched), the incident ingestion (the postmortem → the entry → the re-pricing, mechanized), the evidence export (the dispute's records → the counsel's artifacts), and the audits (the real training's protocol, the deployment's lineage trail).
 

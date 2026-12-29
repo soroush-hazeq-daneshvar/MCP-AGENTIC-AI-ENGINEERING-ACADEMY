@@ -1,6 +1,6 @@
 # Season 02 — MCP Architecture and Official Specifications
 
-> **Status:** in production · **Chapters:** 12 · **Estimated effort:** ≈ 60 h of chapters + 10–14 h project + 2–4 h exam · **Primary language:** Python
+> **Status:** complete — produced, validated, reviewed, approved (2026-12-21) · **Chapters:** 12 · **Estimated effort:** ≈ 60 h of chapters + 10–14 h project + 2–4 h exam · **Primary language:** Python
 > **Prerequisites:** Season 01 complete — especially 01-03 (JSON-RPC 2.0 dispatcher), 01-04 (HTTP and transports), 01-14 (the hand-written tool-calling loop).
 > **Target revision:** MCP `2026-07-28` (current stable). The `2025-11-25` initialize-based revision is taught as the **legacy interop path** that real servers and clients must still handle.
 

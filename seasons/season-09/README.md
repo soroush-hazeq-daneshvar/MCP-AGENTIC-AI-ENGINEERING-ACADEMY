@@ -1,6 +1,7 @@
 # Season 09 — The Operational Fleet: Drills, Threats, Contracts, and Scale
 
 > The MCP & Agentic AI Engineering Academy — Season 09 · Verification date: **2026-12-29** · Prerequisites: Seasons 01–08 (the regional fleet, the paid limits, the third manifesto)
+> **Status: complete** — produced, validated, reviewed, approved (2026-12-29).
 
 Season 08 paid the four limits and proved the contracts survive them; its third manifesto named the four assignments that remained: **the real-network drills, the threat model's maintenance, the contracts' process, and the real training's governance.** Season 09 pays the *operational* form of all four — the season that takes the fleet from *works* to *operational*: its failures rehearsed (the chaos lineage's method, built as a deterministic harness), its adversary priced (the threat model as an economics ledger, the red team with a budget), its tenants served by evidence (the SLA's negotiation-by-numbers, the dispute's query), and its learning deployed at the serving path (the adapter's registry, the hot-swap's drill, the rollback rehearsed).
 

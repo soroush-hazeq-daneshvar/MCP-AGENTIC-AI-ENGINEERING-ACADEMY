@@ -1,6 +1,6 @@
 # Season 01 — Software, AI and LLM Foundations
 
-> **Status:** in production · **Chapters:** 14 · **Estimated effort:** 70–90 hours · **Primary language:** Python · **Secondary:** TypeScript, Rust
+> **Status:** complete — produced, validated, reviewed, approved (2026-12-19) · **Chapters:** 14 · **Estimated effort:** 70–90 hours · **Primary language:** Python · **Secondary:** TypeScript, Rust
 > **Prerequisites:** professional programming experience (any language). No prior protocol engineering, asyncio internals, TypeScript, Rust, or ML/LLM background is assumed.
 
 ---

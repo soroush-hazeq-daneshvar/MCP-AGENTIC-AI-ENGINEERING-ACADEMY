@@ -2,7 +2,9 @@
 
 *MCP & Agentic AI Engineering Academy — the distribution season*
 
-**Status: in production.** Season 06 built the multi-agent system in-process
+**Status: complete** — produced, validated, reviewed, approved (2026-12-28).
+
+Season 06 built the multi-agent system in-process
 with every contract deliberately *protocol-shaped* — so the process boundary
 would be a deployment change, not a redesign. Season 07 proves that claim:
 the same envelopes, the same board, the same pool — across real process

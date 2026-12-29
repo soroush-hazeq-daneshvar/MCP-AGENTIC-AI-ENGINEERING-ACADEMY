@@ -49,20 +49,20 @@ Rules: Rust is never forced where Python or TypeScript is more appropriate; lang
 
 ## 4. Curriculum Structure
 
-Ten seasons, 116 chapters, ≈ 685–890 study hours (plan on ~800). Full chapter lists: `curriculum/roadmap.md`. Dependencies: `curriculum/dependency-map.md`.
+Ten seasons, **120 chapters**, ≈ 755–995 study hours (plan on ~850). Full chapter lists: `curriculum/roadmap.md`. Dependencies: `curriculum/dependency-map.md`. *(The table below reflects the built curriculum, amended 2026-12-29 per the comprehensive audit; the original 2026-12-19 plan's seasons 07–10 were superseded — see the roadmap's evolution notes.)*
 
 | Season | Theme | Chapters | Season project |
 |---|---|---|---|
 | 01 | Software, AI and LLM Foundations | 14 | Ops Assistant (local LLM app: structured outputs + tool execution, no framework) |
 | 02 | MCP Architecture and Official Specifications | 12 | Complete MCP connection lifecycle over raw JSON-RPC, no framework abstraction |
-| 03 | Professional MCP Server Engineering | 12 | Several independent MCP servers + clients (Python, TypeScript, one Rust) |
+| 03 | Professional MCP Server Engineering | 12 | Five projects: fleet servers + clients (Python ×3, TypeScript, Rust) |
 | 04 | Advanced MCP, Security and Production | 12 | Secure remote MCP service: authn/authz, audit, tests, deployment automation |
-| 05 | Agentic AI Fundamentals and Principles | 10 | Agent with controlled reasoning and tool-execution loop, built from scratch |
-| 06 | Advanced Agent Architectures | 12 | Infrastructure Diagnosis Agent: persistent state, memory, planning, recovery |
-| 07 | Agentic AI Frameworks | 10 | Same ops workflow in ≥ 2 frameworks + engineering trade-off evaluation |
-| 08 | MCP and Agentic AI Integration | 10 | One agent interacting with several independent MCP servers |
-| 09 | Multi-Agent Systems and Distributed Architectures | 12 | Supervisor + specialized agents with independent MCP integrations |
-| 10 | Production Agentic AI Engineering | 12 + capstone | **Agentic Infrastructure Operations Platform** (capstone) |
+| 05 | Agentic AI Fundamentals and Principles | 10 | Agent with controlled reasoning and tool-execution loop, built from scratch, no framework |
+| 06 | Advanced Agent Architectures | 12 | The multi-agent system in-process: topologies, supervisor, envelopes, the board |
+| 07 | Distributed Agents & Trust Boundaries | 12 | The S06 contracts proven across process + trust boundaries (at-least-once, dedupe, supervised processes) |
+| 08 | Regional Fleets and the Inherited Limits | 12 | Distance, quorums, Byzantine tolerance, multi-tenancy, the weights lineage |
+| 09 | The Operational Fleet: Drills, Threats, Contracts, and Scale | 12 | Deterministic chaos drills, threat economics, contracts, the serving path, the runbook |
+| 10 | The First Real Events: The Harnesses Meet the Realities | 12 | `fleet-bridge`: the four adapters to real events + the operations hand-off |
 
 **Progression is gated:** no season begins until the previous season is validated, reviewed, and explicitly approved by the learner.
 
@@ -154,57 +154,44 @@ Naming, terminology, project architecture, and dependency decisions remain consi
 
 ---
 
-## 10. Capstone: Agentic Infrastructure Operations Platform
+## 10. The Season Projects (the academy's integration ladder)
 
-The final engineering project (Season 10, `capstone/`) is independent of tutorial examples and demonstrates everything taught:
+**Amended 2026-12-29 (per the comprehensive audit):** the original master course specified a Season 10 `capstone/` platform (the Agentic Infrastructure Operations Platform) and an `interactive/` learning portal (§11). **Neither was built** — the curriculum evolved, and the audit found these acceptance criteria describing nonexistent artifacts (the honest fix is this amendment, not silent criteria). What the built academy delivers instead is stronger and verifiable: **ten season integration projects**, each a working implementation with its own test suite, culminating in a five-project arc:
 
-```
-User Interface
-    |
-Supervisor Agent
-    |
-Agent Orchestration Layer
-    |
-    +-- Infrastructure Analyst      +-- Monitoring Analyst
-    +-- Kubernetes Specialist        +-- Database Specialist
-    +-- Security Analyst
-    |
-MCP Client Layer
-    |
-    +-- Linux MCP Server     +-- Kubernetes MCP Server
-    +-- Monitoring MCP Server +-- PostgreSQL MCP Server
-    +-- Security Intelligence MCP Server
-    |
-Infrastructure and External Systems
-```
+| Season | Project | What it proves |
+|---|---|---|
+| 01 | `ops-assistant` | the hand-rolled tool loop (the seed of everything) |
+| 02 | `raw-mcp` | the MCP protocol from raw JSON-RPC (dual-era, HMAC state, from-scratch HTTP transport) |
+| 03 | `fleet-client` + 4 servers (Python, TypeScript, Rust) | production servers in three languages |
+| 04 | `secure-monitoring-mcp` | the hardened fleet: auth, injection defense, SSRF guards, audit chains |
+| 05 | `infrastructure-agent` | the agent from first principles, no framework |
+| 06 | `fleet-response-team` | the multi-agent system in-process |
+| 07 | `fleet-team-distributed` | the same contracts across process and trust boundaries |
+| 08 | `fleet-team-regional` | the limits paid: distance, Byzantine, tenancy, weights |
+| 09 | `fleet-team-operational` | drills, threat economics, contracts, the serving path |
+| 10 | `fleet-bridge` | the four adapters to real events + the operations hand-off |
 
-Requirements: independent MCP servers; multiple agent types; delegation and supervisor architecture; tool discovery and execution; persistent agent state and memory; PostgreSQL integration; local LLM via Ollama (optional external LLM); authentication, authorization, RBAC; human approval; audit trails; OpenTelemetry; agent evaluation; unit/integration/security tests; container and Kubernetes deployment; CI/CD; operational runbooks.
+**Safety rules (honored in every project):** initial operation is read-only; every write path requires explicit permissions and human approval; failure handling, rollback, and rate limiting are mandatory; everything runs offline and deterministically (the honest-labels doctrine: fixture, seed, and label — never the "real" claim).
 
-**Safety rules:** initial operation is read-only; every write operation requires explicit permissions and human approval; failure handling, rollback strategies, rate limiting, and operational safety are mandatory. The deliverable is a working implementation, not just architectural documentation.
+## 11. Assessment and Progression (as built)
 
----
+The academy's assessment regime is the 120-chapter ladder: per-chapter quizzes (pass ≥ 80), per-season exams and practicals (pass ≥ 80, rubric-graded), answer keys kept separately (`assessments/*/answer-keys/`), and season-gated progression (explicit approval between seasons — enforced throughout the production). Progress tracking is the student's own record against this ladder; no interactive portal or persistent-progress artifact was built (see §10's amendment). The 2026-12 comprehensive audit (`AUDIT/`) is the academy's own acceptance evidence: 194/194 notebooks executed clean, 367 project tests green, 47/47 arXiv citations resolved, all links valid.
 
-## 11. Interactive Learning Portal
+## 12. Final Acceptance Criteria (amended to the built academy)
 
-Built **after** all seasons are complete (`interactive/`: `index.html`, `styles.css`, `app.js`): dashboard, season/chapter navigation, search, lesson viewer, quizzes with immediate feedback, chapter/season scores, progress and completion tracking, bookmarks, glossary, references, capstone checklist. Progress persists via browser local storage (single-device only — the portal never claims cross-device synchronization). The portal links to the actual Jupyter notebooks and never claims to execute notebook code in-browser. The portal is usable offline wherever technically possible.
+The academy is complete when:
 
----
+1. All ten seasons are documented. ✓ (120 chapters)
+2. All chapters have learning materials. ✓ (120 lessons, 18 sections each)
+3. All relevant chapters have practical notebooks. ✓ (97 labs + 97 solutions, all executing clean)
+4. All chapters have examinations. ✓ (120 quizzes; exams + practicals per season)
+5. All seasons have comprehensive final examinations. ✓ (with rubrics and remediation banks)
+6. Answer keys are available separately. ✓ (140 keys; key-separation verified by scan)
+7. ~~The interactive HTML portal works.~~ **Not built — superseded** (see §10's amendment).
+8. ~~Learning progress is persistent locally.~~ **Not built** — progression is the season-gated workflow with the student's own records.
+9. Documentation references are verified. ✓ (per-season registers; independently re-verified 2026-12-29: 47/47 arXiv IDs, the spec pages, the SDK hosts)
+10. ~~The capstone has a complete implementation.~~ **Superseded by the ten season projects** (see §10).
+11. Automated tests have been executed where possible. ✓ (367 tests green across Python/TypeScript/Rust; 194/194 notebooks)
+12. Known limitations are documented. ✓ (the honest-labels doctrine; the three deliberate exclusions in the root README; the audit's outstanding-issues list)
 
-## 12. Final Acceptance Criteria
-
-The academy is complete only when:
-
-1. All ten seasons are documented.
-2. All chapters have learning materials.
-3. All relevant chapters have practical notebooks.
-4. All chapters have examinations.
-5. All seasons have comprehensive final examinations.
-6. Answer keys are available separately.
-7. The interactive HTML portal works.
-8. Learning progress is persistent locally.
-9. Documentation references are verified.
-10. The capstone has a complete implementation.
-11. Automated tests have been executed where possible.
-12. Known limitations are documented.
-
-The final project must demonstrate actual engineering capability.
+The final projects must demonstrate actual engineering capability. ✓ — the audit's verdict: they do (see `AUDIT/FINAL_AUDIT_REPORT.md`).

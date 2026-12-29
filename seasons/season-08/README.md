@@ -1,6 +1,7 @@
 # Season 08 — Regional Fleets and the Inherited Limits
 
 > The MCP & Agentic AI Engineering Academy — Season 08 · Verification date: **2026-12-28** · Prerequisites: Seasons 01–07 (the distributed team, the boundary, the doctrine)
+> **Status: complete** — produced, validated, reviewed, approved (2026-12-28).
 
 Season 07 closed with four honest limits, named and inherited: **the geographic latency the loopback never paid, the Byzantine tolerance the battery's metadata inherited, the multi-tenant fleets the single-simulator fixture modeled, and the weights the trajectory store's shape implied.** Season 08 pays all four — each with the academy's full treatment: the audit, the build, the battery, the honest limit that remains.
 

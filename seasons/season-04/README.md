@@ -1,6 +1,6 @@
 # Season 04 — Advanced MCP, Security and Production
 
-> **Status:** in production · **Chapters:** 12 · **Estimated effort:** ≈ 69 h of chapters + 12–16 h project + 2–4 h exam · **Primary language:** Python (`mcp` **2.4.0**, carried over from Season 03)
+> **Status:** complete — produced, validated, reviewed, approved (2026-12-22) · **Chapters:** 12 · **Estimated effort:** ≈ 69 h of chapters + 12–16 h project + 2–4 h exam · **Primary language:** Python (`mcp` **2.4.0**, carried over from Season 03)
 > **Prerequisites:** Season 03 complete — especially 03-01/03-02 (Python SDK and tool engineering), 03-08 (client engineering), 03-09 (errors, timeouts, cancellation), 03-10 (state and multi-worker deployment notes), and the Fleet's **`monitoring-mcp`** (the Season 03 Streamable HTTP server this season hardens).
 > **Verified corpora (2026-12-21):** MCP specification `2026-07-28` including the **authorization pages** (`basic/authorization/*`, verified against the `modelcontextprotocol/modelcontextprotocol` repository), the governing RFCs (9728, 8414, 7636, 6749, 7519, 6750, 8707, 9207), the OAuth 2.1 draft (`draft-ietf-oauth-v2-1-13`), and the three SDKs' OAuth/deploy/OTel documentation. The register is [`references/official-sources.md`](references/official-sources.md).
 > **Hardware policy:** unchanged — an 8–16 GB laptop, no paid APIs, no real external authorization server. Labs run a **fake authorization server** with local token fixtures; the Kubernetes lab uses **kind** on the same machine.

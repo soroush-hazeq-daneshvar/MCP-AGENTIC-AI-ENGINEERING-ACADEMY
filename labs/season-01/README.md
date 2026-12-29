@@ -130,6 +130,27 @@ notebook declares its requirements at the top. Everything else in
 Season 01 (the season project, the test suite, the offline demo) runs
 without Ollama.
 
+## 5b. The notebooks (11 of 14 chapters)
+
+| Notebook | What it teaches |
+| --- | --- |
+| `lab-01-02-json-and-json-schema.ipynb` | JSON/JSON Schema: types, constraints, validation |
+| `lab-01-03-json-rpc-2-0.ipynb` | JSON-RPC 2.0: requests, responses, errors, batching |
+| `lab-01-04-http-and-transport-fundamentals.ipynb` | HTTP/1.1 semantics, chunking, framing |
+| `lab-01-05-concurrency-and-async-models.ipynb` | Threads vs processes vs asyncio; the spawn-safe worker module |
+| `lab-01-06-python-asyncio-engineering.ipynb` | Event loops, tasks, cancellation, timeouts |
+| `lab-01-09-ml-deep-learning-foundations.ipynb` | Tensors, quantization math, model sizing (numpy) |
+| `lab-01-10-neural-networks-transformers-attention.ipynb` | Forward pass, softmax, attention shapes (numpy) |
+| `lab-01-11-tokens-tokenization-context-windows.ipynb` | BPE tokenization, KV-cache budgets |
+| `lab-01-12-embeddings-vector-search-rag.ipynb` | Embeddings, cosine similarity, chunking (numpy) |
+| `lab-01-13-llm-inference-engineering-ollama.ipynb` | The Ollama API contract (requires local Ollama) |
+| `lab-01-14-function-calling-structured-outputs-tools.ipynb` | The tool-calling loop (requires local Ollama) |
+
+Chapters 01-01, 01-07, and 01-08 have no notebook by design (the
+season README's chapter table routes them to exercises and the
+TypeScript/Rust labs below). Each notebook's solution lives in
+`solutions/<name>-solution.ipynb`.
+
 ## 6. TypeScript lab
 
 The async TypeScript lab lives at

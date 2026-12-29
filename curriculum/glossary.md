@@ -170,4 +170,36 @@
 
 ---
 
-*Forward terms (introduced in later seasons, listed for orientation):* elicitation modes, task lifecycle, response caching, server discovery, ACP, LangGraph checkpointer, temporal durability, trajectory evaluation, RBAC, OTel spans for agents — each is defined in its introducing season and added here at that time.
+
+## The S06–S10 arc's vocabulary (added 2026-12-29, per the audit)
+
+**The arc** [06–10] — the five-season narrative: S06 builds the multi-agent system in-process; S07 proves it across process and trust boundaries; S08 pays the inherited limits (distance, Byzantine, tenancy, weights); S09 makes the fleet operational (drills, contracts, serving); S10 bridges to the real events. Each season's closing **manifesto** names the honest limits the next season pays.
+
+**The envelope** [06] — the typed inter-agent message: speech-act (the intent), payload (the content), correlation ids — the unit of agent-to-agent communication in the arc.
+
+**The board** [06] — shared state as an append-only log with typed entries; the distributed state of S07 is the same board across the process boundary.
+
+**The fold** [06] — the bounded context hand-off between agents: what one agent's working context carries forward into another's, and what is deliberately left behind.
+
+**The priced hop** [07] — each message crossing a boundary costs latency, serialization, and failure probability; the budget for a hop is designed, not discovered.
+
+**The seam** [08] — the tenant boundary in the multi-tenant fleet: isolation (state, quota, fault), fairness (the scheduler), and the discipline that nothing crosses without the seam's contract (never "everything we have").
+
+**Fixture-recorded** [08–10] — the honest label for synthesized telemetry shaped like real traces (seeded generators): the label rides the data structure itself; the alternative (unlabeled synthetic data presented as real) is the label doctrine's violation.
+
+**The drill harness** [09] — the deterministic chaos-engineering harness: seeded weather events, a steady state, the disproof, the tripwires — rehearsing failures until they are boring.
+
+**The tripwire** [09] — the pre-armed alarm in a drill: the budget/overhead bound that, if exceeded, stops the experiment (the stop condition translated, never deleted).
+
+**The evidence export** [10] — the counsel-facing artifacts from the dispute's records: the every-entry-cited chronology, the custodian's declaration (technical facts only), the exhibits with the produced AND the withheld categories named.
+
+**The two proofs** [10] — the audit's complement: the chain (records attest the *handling*) and the signature (the artifact attests its *identity*) — the single proof is the hole (the wrong artifact, attested).
+
+**The hand-off** [10] — the bridge's product: four runbook protocols with *fillable* fields (the production's names, never the academy's guesses), tested pointers, honest labels — "the crossing is the production's act; the first receipts are theirs to keep."
+
+**The wall** [10] — the honest boundary between the tested side (fixtures, seeds, labels) and the real side: a *feature*, not a limitation — the academy builds and validates the protocols; the first real events' receipts are the production's own.
+
+---
+
+*Forward terms: none outstanding — all ten seasons' load-bearing vocabulary is defined above or in its introducing season's lessons.*
+

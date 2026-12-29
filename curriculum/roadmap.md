@@ -81,35 +81,39 @@ Estimates include lessons, labs, exercises, projects, and assessments.
 
 ---
 
-## SEASON 07 — Agentic AI Frameworks (10 chapters, 60–80 h)
+## SEASON 07 — Distributed Agents & Trust Boundaries (12 chapters, 75–95 h)
 
-1. Framework Taxonomy (orchestration vs workflow engine vs model SDK vs protocol) · 2. LangGraph · 3. OpenAI Agents SDK · 4. Google ADK · 5. Microsoft Agent Framework (and the AutoGen/AG2 lineage) · 6. CrewAI · 7. PydanticAI and the Pydantic Stack · 8. LlamaIndex and Other Significant Frameworks · 9. Same Workflow, Multiple Frameworks · 10. Production Suitability Matrix
+1. The Process Boundary: What Actually Breaks · 2. Transports: Pipes, Sockets, and Local HTTP · 3. Delivery Semantics: At-Least-Once + Dedupe · 4. Partial Failure and the Supervised Process · 5. Distributed State: The Board Across the Boundary · 6. The Multi-Process Runtime · 7. Trust Boundaries: Opaque Agents from Other Owners · 8. Cross-Trust Authorization · 9. The Adversarial Peer Battery · 10. Audited Learning: Trajectories into Better Agents · 11. The Distributed Team, End to End · 12. The Second Manifesto: Systems That Cross Boundaries
 
-**Project:** the same ops workflow implemented in at least two frameworks, with an engineering trade-off evaluation.
+**Project:** the S06 team proven across real process boundaries and a simulated trust boundary — the same envelopes, board, and pool; at-least-once delivery with dedupe, supervised processes, cross-trust authorization, the adversarial-peer battery. **No frameworks, no brokers.**
 
----
-
-## SEASON 08 — MCP and Agentic AI Integration (10 chapters, 55–70 h)
-
-1. MCP Clients Inside Agent Runtimes · 2. Tool Discovery and Selection · 3. Multiple MCP Servers: Namespacing, Context Propagation · 4. Resources and Prompts in Agent Contexts · 5. Authorization Boundaries and Agent Identity · 6. Tool Permissions and Consent · 7. Cross-Boundary Error Handling · 8. MCP in Multi-Agent Systems · 9. The A2A Protocol · 10. MCP vs A2A and Agent Delegation
-
-**Project:** one agent interacting with several independent MCP servers.
+> **Curriculum evolution note (2026-12):** the original plan's Season 07 was a framework survey (LangGraph, OpenAI Agents SDK, ADK, CrewAI, …). The built academy superseded it: from Season 05 the doctrine is framework-free (agents built from raw primitives — "every framework is an opinion about your machine"), and the framework-survey chapter was deliberately excluded. Frameworks are named and positioned in prose (S05's rationale; the glossary) but never depended on.
 
 ---
 
-## SEASON 09 — Multi-Agent Systems and Distributed Agent Architectures (12 chapters, 75–95 h)
+## SEASON 08 — Regional Fleets and the Inherited Limits (12 chapters, 75–95 h)
 
-1. Single vs Multi-Agent Systems · 2. Agent Specialization · 3. Supervisor Architecture · 4. Hierarchical Agents · 5. Peer-to-Peer Collaboration and Delegation · 6. Communication: Message Passing vs Shared Memory · 7. Coordination and Conflict Resolution · 8. Distributed Execution and Failure Isolation · 9. Agent Concurrency and Consensus · 10. Multi-Agent Security and Observability · 11. Multi-Agent Evaluation, Cost, Latency · 12. Supervisor System Integration Project
+1. The Distance · 2. Latency Budgets · 3. Quorums Across Distance · 4. The Inconsistent Liar · 5. Byzantine Tolerance, Built · 6. The Multi-Tenant Fleet · 7. Isolation and Fairness · 8. The Weights Question · 9. The Local Weights · 10. The Audited Weights · 11. The Regional Team, End to End · 12. The Third Manifesto
 
-**Project:** supervisor agent + specialized agents (Infrastructure Analyst, Monitoring, Kubernetes, Database, Security), each with independent MCP integrations — the structural rehearsal for the capstone.
+**Project:** the regional fleet — geographic latency paid and budgeted, quorum under distance, Byzantine tolerance built (not assumed), multi-tenant isolation with fairness, the weights lineage (local training, audited provenance). Pays the four honest limits S07's manifesto named.
 
 ---
 
-## SEASON 10 — Production Agentic AI Engineering (12 chapters + capstone, 100–140 h)
+## SEASON 09 — The Operational Fleet: Drills, Threats, Contracts, and Scale (12 chapters, 75–95 h)
 
-1. Production Agent Architecture · 2. Scalable Runtimes and Distributed Orchestration · 3. Durable Execution and Workflow Persistence · 4. PostgreSQL-Backed State, Queues, Background Execution · 5. Model Abstraction and Local LLM Production Deployment (Ollama) · 6. Redis and Vector Databases in Production · 7. OpenTelemetry, Langfuse, LangSmith, Phoenix · 8. Security Monitoring and Incident Response · 9. Evaluation Pipelines and Benchmarking · 10. CI/CD for Agent Systems · 11. Kubernetes, HA, Disaster Recovery · 12. Cost Management and Production Operations
+1. The Weather · 2. The Drill Harness · 3. The Failure Catalogue · 4. The Threat Models' Maintenance · 5. The Adversary's Economics · 6. The Contracts Process · 7. The Observability Contract · 8. The Scaled Governance · 9. The Serving Path · 10. The Operations Runbook · 11. The Production Fleet, End to End · 12. The Fourth Manifesto
 
-**Deliverable:** the **Agentic Infrastructure Operations Platform** capstone (see `MCP_Agentic_AI_Master_Course.md` §10).
+**Project:** the operational fleet — deterministic chaos drills (the chaos-engineering lineage built as a seeded harness), the failure catalogue, the threat model as an economics ledger, the contracts process (SLA negotiation by numbers; the dispute's query), the serving path (adapter registry, hot-swap drill, rehearsed rollback), the runbook.
+
+---
+
+## SEASON 10 — The First Real Events: The Harnesses Meet the Realities (12 chapters, 75–95 h)
+
+1. The Bridge · 2. The Live Drill Connector · 3. The Recorded Weather · 4. The Incident Ingestion · 5. The Adversary's Ladder · 6. The Evidence Export · 7. The Integrity's Proof · 8. The Real Training's Audit · 9. The Deployment's Audit Trail · 10. The Operations' Hand-off · 11. The Bridged Fleet, End to End · 12. The Fifth Manifesto
+
+**Project:** `fleet-bridge` — the four adapters through which real events enter the academy's forms (the FIS-mapped drill connector, the incident ingestion pipeline, the evidence exporter for counsel, the training/deployment audits) + the operations hand-off (four fillable runbook protocols) + the bridged game-day with reconciliation. The honest frame: no real events are run — the bridge is built from the tested side; the crossing is the production team's act.
+
+> **Curriculum evolution note (2026-12):** the original plan's Season 10 was a production-infrastructure capstone (PostgreSQL state, Redis, OTel backends, k8s HA/DR, cost management) plus an interactive learning portal. The built academy superseded both: the production disciplines are taught inside the S04/S09/S10 arc under the offline, no-services doctrine (deployment, observability, serving, audits, runbooks), and neither the capstone platform nor the portal was built. The end-of-academy integration is Season 10's project and its hand-off.
 
 ---
 
@@ -123,7 +127,7 @@ Estimates include lessons, labs, exercises, projects, and assessments.
 | M4 | End of S04 | Secure and operate a remote MCP service |
 | M5 | End of S05 | Build a controlled agent loop from scratch |
 | M6 | End of S06 | Design agent runtime, memory, planning, recovery |
-| M7 | End of S07 | Choose and justify a framework with engineering evidence |
-| M8 | End of S08 | Integrate agents with multiple MCP servers; position A2A correctly |
-| M9 | End of S09 | Architect multi-agent systems with supervision and isolation |
-| M10 | End of S10 + capstone | Deploy, observe, evaluate, and operate a production agentic platform |
+| M7 | End of S07 | Prove a multi-agent system across process and trust boundaries (at-least-once, dedupe, supervised processes, cross-trust auth) |
+| M8 | End of S08 | Pay the inherited limits: distance, quorum, Byzantine tolerance, multi-tenancy, weights lineage |
+| M9 | End of S09 | Operate a fleet: drills, threat economics, contracts, the serving path, the runbook |
+| M10 | End of S10 | Bridge to real events: the four adapters, the hand-off, the reconciliation — with the honest labels |
