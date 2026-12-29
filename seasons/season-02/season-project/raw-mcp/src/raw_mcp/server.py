@@ -58,6 +58,7 @@ from typing import Any, Awaitable, Callable
 from pydantic import ValidationError
 
 from raw_mcp.protocol import (
+    INTERNAL_ERROR,
     INVALID_PARAMS,
     LOG_LEVELS,
     LATEST_PROTOCOL_VERSION,
@@ -276,6 +277,9 @@ class RawMCPServer:
         self._state_key = secrets.token_bytes(32)  # requestState HMAC key
         self._tasks: dict[str, _TaskRecord] = {}
         self._subscriptions: dict[RequestId, _Subscription] = {}
+        self._max_tasks = 1024  # the registry cap: a client must not be
+        #   able to mint unbounded task records (the 04-08 bounding
+        #   doctrine, applied to the server's own state)
         self.capabilities = ServerCapabilities(
             tools={"listChanged": False},
             resources={"subscribe": True, "listChanged": False},
@@ -1105,6 +1109,17 @@ class RawMCPServer:
             ttl=600000,
             pollInterval=100,
         )
+        if len(self._tasks) >= self._max_tasks:
+            # bounding (04-08): evict the oldest terminal task; refuse if
+            # every record is still live (the registry is full of work)
+            terminal = [tid for tid, rec in self._tasks.items()
+                        if rec.handle.status in ("completed", "failed", "cancelled")]
+            if terminal:
+                oldest = min(terminal, key=lambda tid: self._tasks[tid].handle.createdAt)
+                del self._tasks[oldest]
+            else:
+                raise MCPError(INTERNAL_ERROR,
+                               "task registry full; retry after tasks complete")
         self._tasks[task_id] = _TaskRecord(handle=handle, service=args.service)
         return self._tool_result(
             handle.model_dump(mode="json", exclude_none=True),

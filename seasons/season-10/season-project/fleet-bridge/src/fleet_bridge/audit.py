@@ -77,7 +77,10 @@ def weights_signature(weights: dict) -> str:
     }
     canonical = json.dumps(profile, sort_keys=True,
                            separators=(",", ":"))
-    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
+    # 32 hex chars (128 bits): the identity binding's floor — 16 hex
+    # chars (64 bits) is display-sized, not collision-resistant enough
+    # for a trust position (the audit's own hardening)
+    return hashlib.sha256(canonical.encode()).hexdigest()[:32]
 
 
 def check_identity(weights: dict, declared: str) -> tuple[bool, str]:

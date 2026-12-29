@@ -10,13 +10,6 @@ from typing import Any, Callable
 from .substrate import Chain, Envelope, digest
 
 
-class DeliveryReceipt(BaseModel := Any):  # type: ignore[misc]
-    pass
-
-
-# (the receipt is the Envelope's ACK act; no separate model needed)
-
-
 class IdempotentReceiver:
     """The three layers: the window (retries — ephemeral, bounded),
     the terminal table (replays — persistent: the chain), the replay."""

@@ -93,7 +93,9 @@ def _digest(value) -> str:
     import hashlib, json
     canonical = json.dumps(value, sort_keys=True,
                            separators=(",", ":"))
-    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
+    # 32 hex chars (128 bits): the trace's integrity pin — the tamper
+    # catch and the reuse proof both key off this digest
+    return hashlib.sha256(canonical.encode()).hexdigest()[:32]
 
 
 def generate_latency_trace(profile: dict, count: int,

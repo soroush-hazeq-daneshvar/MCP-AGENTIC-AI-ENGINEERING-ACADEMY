@@ -120,6 +120,8 @@ async def run_http_server(*, host: str = "127.0.0.1", port: int = 8000, data_dir
                     return
                 body = await _read_body(reader, headers)
                 await _dispatch_post(server, writer, body, headers)
+        except _BodyTooLarge:
+            _write_status(writer, 413)
         except (ConnectionResetError, asyncio.IncompleteReadError, ConnectionError):
             pass
         finally:
@@ -157,7 +159,17 @@ async def _read_body(reader: asyncio.StreamReader, headers: dict[str, str]) -> b
     length = int(headers.get("content-length", "0") or 0)
     if length <= 0:
         return b""
+    if length > MAX_BODY_BYTES:
+        raise _BodyTooLarge(length)
     return await reader.readexactly(length)
+
+
+class _BodyTooLarge(Exception):
+    """The declared body exceeds the server's cap (the unbounded-read
+    guard: a hostile Content-Length must not dictate memory use)."""
+
+
+MAX_BODY_BYTES = 1_048_576  # 1 MiB — a JSON-RPC message ceiling, not a file limit
 
 
 async def _dispatch_post(

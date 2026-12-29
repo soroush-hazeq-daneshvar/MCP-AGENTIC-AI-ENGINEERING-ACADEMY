@@ -103,7 +103,12 @@ async def fetch_dashboard(url: str) -> dict[str, Any]:
     refused + size cap) — runs HERE, in the handler (moment of use).
     """
     # PRACTICAL-GAP: wire check_destination(url) here.
-    return {"url": url, "summary": "fixture-dashboard"}
+    # Until the guard is wired (the practical's Part 3), this tool
+    # FAILS CLOSED: an ungated egress fetch is the SSRF path 04-06
+    # exists to close, so the skeleton refuses rather than fetch.
+    raise ToolError(
+        "fetch_dashboard is not yet guarded — close PRACTICAL-GAP "
+        "Part 3 (wire check_destination) before fetching")
 
 
 @mcp.tool()
