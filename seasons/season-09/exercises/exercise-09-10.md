@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-09/lessons/09-10-the-operations-runbook.md`
 **Lab:** `labs/season-09/lab-09-10-operations-runbook.ipynb`
-**Est. total time:** 4–5 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic. The honest note: the runbook is the interface (the tested recipes, never the literature); the calendar fails loudly.
+**Est. total time:** 4–5 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic. The honest note: the runbook is the interface (the tested recipes, never the literature) — the machinery it points to is the simulated harnesses' output; the actual production's events remain the inherited reality. The honest note: the runbook is the interface (the tested recipes, never the literature); the calendar fails loudly.
 
 ---
 

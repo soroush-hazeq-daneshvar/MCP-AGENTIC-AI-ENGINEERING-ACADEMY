@@ -2,8 +2,12 @@
 (the base's and the adapter's), the graceful switch (the request's
 own resolution — the boundary by construction), and the hot-swap's
 drill (the gate -> the pin -> the switch -> the ROLLBACK, rehearsed).
-The honest note: the serving is at lab scale — the forms transfer;
-the GPU scale remains the map, taught as doctrine."""
+The honest note: the serving is at lab scale (the forms transfer;
+the GPU scale remains the map, taught as doctrine) — the two pins,
+the graceful switch, and the rehearsed rollback are the harness's
+forms, awaiting the production's own scale (the inherited reality,
+named).
+"""
 from __future__ import annotations
 
 from pydantic import BaseModel

@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-09/lessons/09-09-the-serving-path.md`
 **Lab:** `labs/season-09/lab-09-09-serving-path.ipynb`
-**Est. total time:** 5–7 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic — the two pins at the request, the graceful boundary by construction.
+**Est. total time:** 5–7 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic — the two pins at the request, the graceful boundary by construction. The honest note: the serving is at lab scale — the forms transfer; the GPU scale remains the map, taught as doctrine.
 
 ---
 

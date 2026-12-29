@@ -2,7 +2,7 @@
 
 **Lesson:** `seasons/season-09/lessons/09-08-the-scaled-governance.md`
 **Lab:** `labs/season-09/lab-09-08-scaled-governance.ipynb`
-**Est. total time:** 4–6 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic — the pure-Python weights (no PyTorch, no numpy). The honest note: the forms are built at the honest scale (the tiny base, the rank-2 adapters) and stated for the real one — the questions are scale-free, the costs re-derive.
+**Est. total time:** 4–6 hours · **Stack:** Python 3.12, pydantic v2, pytest. Offline, deterministic — the pure-Python weights (no PyTorch, no numpy). The honest note: the forms are built at the honest scale (the tiny base, the rank-2 adapters) and stated for the real one — the questions are scale-free, the costs re-derive. The honest note: the forms are built at the honest scale (the tiny base, the rank-2 adapters) and stated for the real one — the questions are scale-free, the costs re-derive.
 
 ---
 
