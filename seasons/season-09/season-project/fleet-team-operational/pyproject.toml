@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fleet-team-operational"
+version = "0.1.0"
+description = "Season 09 project: the Fleet Incident Response Team v4 — operational: the drills, the red team, the contracts, the serving path."
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2", "fleet-team-regional"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+fleet-team-operational = "fleet_team_operational.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/fleet_team_operational"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
