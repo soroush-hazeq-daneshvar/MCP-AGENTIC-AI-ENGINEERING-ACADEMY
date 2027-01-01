@@ -11,17 +11,10 @@ RUNNER = '''
 import ast, asyncio, json, signal, sys, traceback, types
 
 def run_notebook(path, timeout_s=240):
-    # The notebook executes with __name__ == "__main__" so that
-    # multiprocessing (spawn) notebooks are safe: their ProcessPool
-    # children re-import this module as __mp_main__-guarded and do NOT
-    # re-execute the notebook. (Audit fix F-harness: the original
-    # runner set no __name__, so spawn children re-ran the whole
-    # notebook — false negatives on lab-01-05.)
     modname = "nb_exec_" + path.split("/")[-1].replace(".", "_").replace("-", "_")[:40]
     mod = types.ModuleType(modname)
-    mod.__dict__["__name__"] = "__main__"
+    mod.__dict__["__name__"] = modname
     mod.__dict__["__file__"] = path
-    mod.__dict__["__name_cellexec__"] = modname
     sys.modules[modname] = mod
     ns = mod.__dict__
     loop = asyncio.new_event_loop()
