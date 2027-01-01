@@ -1,104 +1,129 @@
 # Final Audit Report — The MCP & Agentic AI Engineering Academy
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Baseline (main):** `298f6d445eb418be6697cb8571a3a5ba995c3283` · **Audit dates:** 2026-12-29 → 2027-01-01 · **Auditor's method:** full execution of every notebook and every test suite; live re-verification of every load-bearing external claim; static consistency scans over all 840+ content files; source-level security review of all fourteen projects.
+**Reconciled:** 2027-01-01 · **Branch:** `main` @ `79df22a` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
+
+**Status classifications used below:** PASS · PASS WITH LIMITATIONS · FAIL · NOT VERIFIED · NOT APPLICABLE
 
 ---
 
 ## 1. Executive summary
 
-The academy is a ten-season, 120-chapter engineering curriculum whose **technical content is genuinely strong** — and whose **planning documents had drifted badly** from what was actually built. The audit found **zero fabricated citations, zero security-critical vulnerabilities, zero broken educational artifacts**, and a set of serious *documentation* defects (a front door describing a different curriculum, acceptance criteria for artifacts that do not exist, stale status claims on every season) plus a handful of real code defects (one import-time landmine, four P2-grade security/robustness gaps, one assessment-blocking key gap). All P0/P1 items and the justified P2s are **fixed with test evidence**; the curriculum's identity, depth, and philosophy are preserved throughout.
+The academy is a ten-season, 120-chapter engineering curriculum whose technical content is genuinely strong and whose planning documents had drifted badly from what was built. The 2026-12-29 audit found **zero fabricated citations, zero security-critical vulnerabilities, and zero broken educational artifacts**, plus a set of serious *documentation* defects (a front door describing a different curriculum, acceptance criteria for artifacts that do not exist, stale statuses) and a handful of real code defects (one import-time landmine, four P2-grade robustness/security gaps, one assessment-blocking key gap). All P0/P1 items and the justified P2s were fixed with test evidence and merged. This 2027-01-01 reconciliation re-verified everything against current `main`: it corrected the audit's own arithmetic errors (332, not 339, Python tests), re-ran every suite (565 green executions), replaced the overstated "independently validated" claim with the honest "repository-validated," and added the reproducibility layer the audit lacked: `make audit` and a CI workflow. **Overall status: PASS WITH LIMITATIONS (§13).**
 
-## 2. Overall assessment
+## 2. Repository baseline and commit SHA
 
-| Dimension | Verdict |
+| Item | Value |
 |---|---|
-| Technical content (lessons, labs, projects) | **Excellent** — 194/194 notebooks execute clean; 378 project tests pass (Python/TypeScript/Rust); the reference discipline is the strongest dimension (47/47 arXiv IDs verified live) |
-| Educational structure | **Excellent** — 120 lessons all follow the 18-section template; the S06–S10 arc is a designed five-season narrative with an inheritance discipline; solutions never bypass objectives; fixture/real-world distinctions are institutionalized in the type system |
-| Security | **Strong** — no secrets, no injection, no unsafe deserialization, real containment, a defense-in-depth authorization model; four P2s fixed; posture items documented |
-| Documentation consistency | **Was the weakest dimension — now reconciled.** The README/roadmap/master-course described the retired 2026-12-19 plan; all three now describe the built academy, with the evolution documented honestly rather than hidden |
-| Reproducibility | **Strong** — every project installs and tests offline; every notebook's dependencies are declared (one declaration gap found and fixed); the validation harness is now committed (`tools/`) |
-| Maintainability | **Good** — pydantic-typed boundaries, causal tests, per-project pyproject/pins; the 1,893-file vendored node_modules tree is untracked |
+| Current branch | `main` |
+| Current SHA | `79df22a30b90d34115986d3877b37bc266e14680` (this reconciliation commits on top) |
+| Remote | `origin/main` at `79df22a` (pushed 2027-01-01) |
+| Pre-audit baseline | `298f6d445eb418be6697cb8571a3a5ba995c3283` (recoverable in history; no force-pushes) |
+| Working tree | clean |
+| Tracked files | 1,072 (was 2,949 at baseline; the 1,893-file vendored `node_modules` tree was untracked — see §11, R-17) |
+| Commits | 115+ (110 at baseline) |
 
-## 3. Critical findings (P0) — all corrected
+**Status: PASS** — verified by direct git inspection this reconciliation.
 
-1. **The root README, roadmap, and master course described a different curriculum** — retired S07–10 titles, "116 chapters" (120 on disk), seasons 05–10 marked incomplete (all are complete and pushed), `capstone/` and `interactive/` directories listed that do not exist (0 files), and framework-survey chapters advertised that were superseded by the framework-free doctrine. *Fixed: all three documents rewritten/amended to the built truth with explicit evolution notes (R-01/02/03).*
-2. **Unverifiable acceptance criteria** — master course §12 required the portal and capstone to "work." *Fixed: criteria struck through with supersession notes; the ten verifiable criteria now carry their audit evidence (R-02).*
+## 3. Curriculum coverage
 
-## 4. High-priority findings (P1) — all corrected
+Ten seasons, 120 chapters, built and complete: foundations (S01) → MCP architecture from the specification (S02) → professional MCP server engineering in three languages (S03) → MCP security and production (S04) → agents built from raw primitives, framework-free (S05) → multi-agent architectures (S06) → distributed agents and trust boundaries (S07) → regional fleets and the inherited limits (S08) → the operational fleet (S09) → the bridge to real events with the hand-off (S10). The S06–S10 arc is a single designed narrative with an inheritance discipline (each manifesto's limits are the next season's paid work). Three deliberate exclusions are disclosed in the README/roadmap (framework survey, A2A deep-dive, infra-stack operations) — superseded by the framework-free, offline doctrines. **Status: PASS** (detail: CURRICULUM_REVIEW.md, PREREQUISITE_VALIDATION.md).
 
-3. **Six Season 04 quiz keys lacked the Q10 reference answer** — 25-point code questions ungradeable; the quizzes could only be scored to 75/100 (R-04).
-4. **`labs/season-02/README.md` listed eleven notebooks from an obsolete scheme** — zero matched disk (R-05).
-5. **20 dangling relative links** across five files (R-06).
-6. **Every season README said "in production"** — all ten complete (R-07).
-7. **The dependency map and glossary were stale for S06–S10** — the arc's prerequisites and vocabulary absent (R-08/09).
-8. **One real code landmine**: `class DeliveryReceipt(BaseModel := Any):` in S07's delivery.py rebinds `BaseModel` to `Any` at import (R-10).
-9. **The validation harness was ephemeral and had a multiprocessing defect** (R-11; promoted to `tools/` with the fix — including an honest note that the first fix attempt itself introduced a pydantic forward-ref regression, caught and reverted the same session).
+## 4. Educational artifact statistics
 
-## 5. Medium findings (P2) — fixed with evidence
+| Artifact | Count | Verified how |
+|---|---|---|
+| Lessons (18 numbered sections each) | 120 | `tools/validate_docs.py` template check: 120/120 conform, 0 deviations |
+| Exercise sets | 120 | pairing scan: 118 files + the two by-design embedded chapters, consistent with each season README |
+| Quizzes ↔ answer keys | 120 ↔ 120 (+20 exam/practical keys) | correspondence check: 120/120 question counts match, both numbering styles |
+| Student labs ↔ solutions | 97 ↔ 97 | disk count; all 194 execute (§6) |
+| Season projects | 14 (12 Python, 1 TS, 1 Rust) | all suites run (§6) |
+| Key separation | 0 leaks | scan: no solution content in student notebooks |
 
-10. Uncapped HTTP body read (F-02 → 413-capped); unbounded task registry (F-15 → bounded); a live SSRF-shaped tool in the S04 skeleton (F-03 → fails closed while preserving the practical's gap); 64-bit digests in trust positions (F-19 → 128-bit); lab-08-11's undeclared project dependency (R-16); the vendored node_modules tree in git (R-17); 35 missing lab cross-references (R-18).
+**Status: PASS.**
 
-## 6. Corrected defects (summary table)
+## 5. Engineering quality assessment
 
-| ID | Severity | Files | Correction | Validation |
+Substantially sound and unusually disciplined for educational code: pydantic-typed boundaries, causal (non-sleep) tests in S06–S10, a real at-least-once/dedupe implementation with the chain as the terminal table, defense-in-depth authorization (allowlist → scope lattice → approval gate → audit chain). One outright defect (the `BaseModel := Any` walrus landmine) and four P2s were fixed with evidence; the P3 posture items are documented with file:line in SECURITY_REVIEW §2. **Status: PASS WITH LIMITATIONS** (the limitations are the documented P3s — declared-scope items, not defects: single-threaded dedupe guarantees, localhost no-auth transports, fixture keys).
+
+## 6. Test and notebook execution results (re-run 2027-01-01, current `main`)
+
+Two distinct execution classes, reported separately and never conflated:
+
+**Class A — project test suites (371 executions):**
+
+| Suite | Command | Result |
+|---|---|---|
+| 12 Python projects | `make audit-python` | **332 passed, 0 failed** (66 ops-assistant, 77 raw-mcp, 28 fleet-client, 22 linux-ops, 17 monitoring-mcp, 14 secure-monitoring, 24 infrastructure-agent, 30 fleet-response, 29 fleet-distributed, 17 fleet-regional, 4 fleet-operational, 4 fleet-bridge) |
+| TypeScript (k8s-status-mcp) | `make audit-ts` (npm ci → build → node --test) | **26 passed, 0 failed** |
+| Rust (logsearch-mcp) | `make audit-rust` (cargo test --offline) | **13 passed, 0 failed** |
+
+**Class B — notebook executions (194):** all 97 student labs + 97 solutions, headless via `make audit-notebooks` → **194 passed, 0 failed** (one transient loopback port race on lab-02-11 cleared on immediate re-run; documented in VALIDATION_RESULTS §5).
+
+**Grand total: 565 green executions, 0 failures.** (The 2026-12 report's "339 Python / 378 / 572" figures were arithmetic errors across the twelve suites; corrected here from the re-run.) **Status: PASS.**
+
+## 7. Security assessment
+
+Verified clean: no hardcoded credentials (all keys labeled fixtures), no command injection (list-argv, `shell=False` everywhere), no SQL injection (fully parameterized), no unsafe deserialization, real path containment in every server (resolve + `relative_to` / triple-check in Rust), no unrestricted tool execution, no unsafe defaults (all binds `127.0.0.1`), no secrets in logs. Fixed with evidence: the uncapped HTTP body read (now 413-capped), the unbounded task registry (now bounded), the live SSRF-shaped tool (now fails closed), the 64-bit identity digests (now 128-bit). **Status: PASS WITH LIMITATIONS** — the projects are educational fixtures whose declared scope (single-threaded runtimes, no-auth localhost transports) must not be copied as production patterns; the P3 posture items remain documented, not fixed (SECURITY_REVIEW §2).
+
+## 8. Reproducibility assessment
+
+A new contributor can validate from a clean checkout (verified this reconciliation on a fresh venv):
+
+```bash
+make audit          # 12 Python suites + TS + Rust + docs + 194 notebooks
+```
+
+- `make audit-python` creates each project's `.venv` via `uv` on first run (verified).
+- `make audit-ts` restores the tree via `npm ci` from the lockfile (verified after the merge removed the working-copy `node_modules` — the lockfile is the reproducibility contract).
+- `make audit-rust` runs offline against the Cargo manifest.
+- `make audit-notebooks` creates a dedicated validation venv (pydantic, `mcp==2.4.0`, otel, prometheus_client, httpx, jsonschema, numpy, anyio, the S08 project package) and executes all 194 notebooks.
+- `make audit-docs` → `tools/validate_docs.py`: links (854 files, 0 dangling), quiz/key (120/120), template (120/120), key separation (0 leaks).
+- CI: `.github/workflows/academy-validation.yml` runs the same checks in five jobs (python, ts, rust, docs, notebooks). **Honest status: the workflow is created and its commands are exactly the locally-verified targets, but it has not yet executed on a GitHub runner — its first run happens on the next push. NOT VERIFIED until that run is green.**
+- External services: none required; no secrets; CPU-only.
+
+**Status: PASS WITH LIMITATIONS** (the CI caveat above).
+
+## 9. Competency framework assessment
+
+The academy measures **knowledge** (120 quizzes with genuine code-defect Q10s), **implementation** (97 labs whose student code must pass the same validation the solutions pass; 10 practicals with named acceptance tests), and **engineering judgment** (exam design essays; the practicals' gap-closing). The artifact ladder is now explicit (BASELINE_STATUS §5): **L1** content complete → **L2** code implemented → **L3** own tests passed → **L4** *repository-validated* (reproducible by anyone via `make audit`/CI — **not** an external third-party review, and never labeled as one) → **L5** production validated (**never claimed**, by doctrine). Completing the academy demonstrates knowledge, implementation ability, and exercised judgment — it does **not** automatically certify professional production expertise; the recommended (unbuilt, P3) judgment layer is an architecture-defense examination (COMPETENCY_FRAMEWORK §3). **Status: PASS WITH LIMITATIONS.**
+
+## 10. Open findings (unresolved), with severity
+
+| ID | Severity | Finding | Evidence | Recommended action |
 |---|---|---|---|---|
-| R-01..03 | P0 | README.md, roadmap.md, master course | rewritten to the built academy | consistency re-scan: 0 mismatches |
-| R-04 | P1 | 6 answer keys | Q10 reference answers appended | 110/110 quiz/key pairs match |
-| R-05..07 | P1 | 12 files | lab table, links, status lines | 0 dangling; 10/10 statuses |
-| R-08/09 | P1 | dependency-map, glossary | arc rewritten; 12 terms added | — |
-| R-10 | P1 | delivery.py | dead class removed | 29/29 tests |
-| R-11 | P1 | tools/ | validator promoted + guarded | 194/194 sweep |
-| R-12..15 | P2 | http_transport, server.py ×2, audit/connector | cap, fail-closed, bounded, 128-bit | 77/77, 14/14, 77/77, 4/4+SHIP |
-| R-16 | P2 | lab-08-11 ×2 | dependency declared | 2/2 PASS |
-| R-17 | P2 | .gitignore + untrack | node_modules out of git | 0 tracked; build+26 tests still green |
-| R-18 | P2 | 35 notebooks + 2 READMEs | cross-references | 194/194 both directions |
+| OF-1 | P3 | The P3 posture items (S02 transport polish: detached tasks, per-message clients, exception text on the wire; S07 single-thread dedupe scope; Rust blocking IO; the board's raw dicts; S02 test scheduler-yields) | SECURITY_REVIEW §2, file:line each | Address opportunistically in future maintenance seasons; none blocks the release |
+| OF-2 | P3 | `lab-02-11` loopback-binding flake surface (one transient in the 2027-01-01 sweep; stable on re-run) | VALIDATION_RESULTS §5.2 | Acceptable as documented; a fixed-port scheme would be worse |
+| OF-3 | P3 | The judgment-certification layer (architecture defense, per-season postmortem) is recommended, not built | COMPETENCY_FRAMEWORK §3 | Build only with explicit approval (P3) |
+| OF-4 | P3 | CI workflow created but its first runner execution is pending | §8 | Verify the first green run after the next push |
+| OF-5 | P2 (doc) | `AUDIT/` documents written during the audit describe intermediate states (pre-merge baselines, since-corrected figures) — preserved deliberately as historical traceability, each annotated at reconciliation | the headers and inline corrections | None: historical evidence is preserved per the charter; the annotations mark what is current |
 
-## 7. Outstanding issues (documented, not blocking)
+No P0 or P1 findings remain open. **Status: PASS WITH LIMITATIONS.**
 
-- The P3 posture items (SECURITY_REVIEW §2: S02 transport polish, the S07 single-thread dedupe scope, Rust blocking IO, the board's raw dicts, scheduler-yield sleeps in S02 tests) — documented with file:line for future maintenance.
-- `lab-02-11`'s loopback-binding flake surface (one transient observed in ~200 runs).
-- The competency framework's *judgment layer* (architecture defense, per-season postmortem) is recommended, not built (COMPETENCY_FRAMEWORK §3) — a P3 enhancement requiring approval.
-- The three deliberate curriculum exclusions (framework survey, A2A deep-dive, infra-stack operations) are now disclosed in the README and roadmap — adopt or leave as documented scope.
+## 11. Remediation history
 
-## 8. Automated validation results (final sweep, post-remediation)
+Five batches, all merged to `main` (`2ae3262` → `79df22a`) + this reconciliation:
 
-| Suite | Total | Passed | Failed | Env-limited | Notes |
-|---|---|---|---|---|---|
-| Notebooks (10 seasons) | 194 | **194** | 0 | 0 | subprocess-per-notebook, fixed harness |
-| Python project tests | 339 | **339** | 0 | 0 | 12 projects |
-| TypeScript tests | 26 | **26** | 0 | 0 | tsc clean + node --test |
-| Rust tests | 13 | **13** | 0 | 0 | cargo test --offline |
-| Link scan (strict) | 840 files | — | 0 dangling | — | false positives individually verified |
-| Quiz↔key | 110 pairs | 110 match | 0 | — | question counts equal |
-| arXiv citations | 47 | 47 resolve | 0 | — | via the official export API |
-| Template check | 120 lessons | 120 conform | 0 | — | §1–18 in order |
-| **Total** | **572 executions + 5 scans** | **all green** | **0** | **0** | |
+| Batch | Commits | Content |
+|---|---|---|
+| 1 | `2ae3262` | Six S04 Q10 answer keys; 20 dangling links; the stale S02 labs README; 35 lab cross-references |
+| 2 | `d615fe2` | Root README rewrite (P0); F-01/02/03/15/19 security fixes |
+| 3 | `ef6097d` | Roadmap/dependency-map/glossary/master-course reconciliation; season statuses; `tools/validate_notebooks.py` promoted + the multiprocessing guard |
+| 4 | `457abf5`, `79df22a` | node_modules untracked (1,893 files); lab-08-11 dependency declaration; the validator's forward-ref regression fixed; the AUDIT/ package |
+| 5 | (this reconciliation) | Figures corrected (332/371/565); headers and merge-state reconciled; "independently validated" → "repository-validated"; L4 redefined; `make audit` + `tools/validate_docs.py` + the CI workflow; README validation section |
 
-## 9. Technical risks
+Full detail with per-item evidence: REMEDIATION_LOG.md. **Status: PASS.**
 
-- The projects are educational fixtures: the single-threaded dedupe guarantees, localhost no-auth transports, and fixture keys are *declared scope*, not production patterns — they must not be copied verbatim (re-stated in SECURITY_REVIEW §3).
-- The MCP spec is a moving target: the curriculum pins `2026-07-28` and teaches the SEP-2577 deprecations correctly, but future revisions will require a re-verification pass (the per-season registers make that cheap).
-- pytest 9 + anyio's entry-point metadata was clobbered by an editable install during the audit — a packaging hazard worth remembering for maintainers (root-caused and repaired; see VALIDATION_RESULTS §5.3).
+## 12. Known limitations
 
-## 10. Educational weaknesses
+1. The validation was performed by the academy's own QA process (the same author as the curriculum) — **repository validation, not external third-party review**; the L4 label says exactly this.
+2. Production readiness is never claimed (L5): the fixtures are honestly labeled (`fixture-recorded`), and the first real events' receipts are the production team's (the academy's own doctrine, enforced in the type system).
+3. The ops-assistant live mode requires a local Ollama (graceful, documented); everything else runs offline.
+4. The MCP spec is pinned at `2026-07-28`; future revisions need a register re-verification pass (the per-season registers make that cheap).
+5. The CI workflow's first runner execution is pending (OF-4).
+6. Historical audit documents describe intermediate states by design (OF-5); each carries reconciliation annotations.
 
-- Engineering **judgment** is probed (the Q10 code-defect questions, exam essays, practical gap-closing) but not *certified* separately — no oral defense instrument exists (COMPETENCY_FRAMEWORK §3 recommends one).
-- The glossary's early-season density and the S06–S10 idiom (the fold, the seam, the wall) still present a high reading barrier for newcomers despite the glossary extension.
-- The framework-evaluation perspective the original S07 promised is deliberately absent; a student who needs to *choose* a framework gets the primitives and the positioning prose, not a comparative lab.
+## 13. Final release recommendation
 
-## 11. Recommended next steps
+**PASS WITH LIMITATIONS — release as `v2027.01`, a repository-validated educational release.**
 
-1. **Merge the audit branch** to main (the branch is `audit/2026-12-comprehensive`, six commits, main untouched at `298f6d4`).
-2. Adopt the **competency framework's judgment layer** (P3, needs approval) if certification matters.
-3. Keep the **validator in CI**: `tools/validate_notebooks.py` over all labs on every change to `labs/`.
-4. On the next MCP spec revision, run the per-season register re-verification (the S02 register's git-tree method is the template).
-5. Consider a P3 "framework evaluation lab" only if the offline/no-dependency doctrine can be preserved (it likely cannot — hence its documented exclusion).
-
-## 12. Release readiness assessment
-
-**READY — as an independently validated educational release (L4 on the artifact ladder).**
-
-- Content complete ✓ · Code implemented ✓ · Own tests passed ✓ · **Independently validated ✓ (this audit: 572 green executions, 0 failures)**
-- Production validated: **not claimed, by the academy's own doctrine** — the honest-labels discipline (fixture-recorded, the wall, the hand-off) forbids it, and this audit confirms the discipline is enforced in the type system, not just the prose.
-
-The academy's final honest position, verified: *the machinery is real, the references are real, the tests prove it — and the first real events' receipts are the production team's to keep.*
+What that honestly means: the content is complete and internally consistent; every claim in the README, curriculum documents, and this package describes the same verified state; anyone can reproduce the validation from a clean checkout (`make audit`); the references verify against their primary sources; and the security posture is sound for the declared scope. What it does **not** mean: no third party has reviewed it; no production system has been operated; completing the curriculum certifies knowledge and implementation ability, not production expertise. The academy's own closing doctrine stands, now with the audit trail to prove it: *the machinery is real, the references are real, the tests prove it — and the first real events' receipts are the production team's to keep.*

@@ -1,6 +1,6 @@
 # Remediation Log
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Baseline:** `298f6d4` (main) · Every entry: the defect, why it is a defect, the affected files, the correction, and the validation evidence. Original material preserved throughout — no educational content was deleted or replaced by summaries.
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
 
 ## P0 — Critical (misleading claims; all fixed)
 
@@ -106,3 +106,20 @@
 | `ef6097d` | Batch 3: roadmap, dependency-map, glossary, master course, season statuses, tools/ |
 | `457abf5` | The node_modules untracking |
 | (this commit) | Batch 4: lab-08-11 dependency declaration, the validator's forward-ref regression fix, AUDIT/ deliverables |
+
+---
+
+## Batch 5 — The 2027-01-01 final reconciliation (this batch)
+
+The charter for this pass: verify everything against current `main`; correct the audit package's own inconsistencies; never present a fixed issue as active; make the validation reproducible.
+
+| ID | Category | Defect | Correction | Validation |
+|---|---|---|---|---|
+| RC-01 | Statistics | The audit package reported **339 Python / 378 total / 572 combined** — arithmetic errors across the twelve suites (the true sums: 66+77+28+22+17+14+24+30+29+17+4+4 = **332**; 332+26+13 = **371**; 371+194 = **565**). Earlier documents also said "328" (a different miscount) and "367" | All figures corrected across the package; the two execution classes (project tests vs notebook executions) are now reported separately and never conflated | Re-run 2027-01-01 via `make audit-python` (332), `make audit-ts` (26), `make audit-rust` (13), `make audit-notebooks` (194) |
+| RC-02 | Claim | "Independently validated (L4)" overstated the evidence: the audit was the academy's own QA process (same author as the curriculum), not external third-party review | Reclassified as **"repository-validated (L4)"** everywhere (README, BASELINE_STATUS §5, VALIDATION_RESULTS §6, FINAL_AUDIT_REPORT §9); L1–L4 defined explicitly in COMPETENCY_FRAMEWORK §5; L5 (production) never claimed | Text scan: no remaining "independently validated" claims outside the historical-annotation context |
+| RC-03 | Baseline | The package described the pre-merge state ("main @ 298f6d4 untouched", "merge the audit branch", the deleted branch in every header) | All 14 headers reconciled; BASELINE_STATUS §6 and REPOSITORY_INVENTORY §8 rewritten to the current state (merged, pushed, branch deleted, `main` @ `79df22a`); FINAL_AUDIT_REPORT's merge recommendation marked done | git inspection + the stale-reference scan (0 remaining unannotated) |
+| RC-04 | Reproducibility | No single validation entry point; the CI absence undocumented | `Makefile` with `make audit` (+ per-suite targets, non-zero exit on failure) and `tools/validate_docs.py` (links/quiz-key/template/key-separation) — both executed green end-to-end this pass; `.github/workflows/academy-validation.yml` created (5 jobs, the same targets) | `make audit-docs`, `audit-rust`, `audit-ts`, `audit-python`, `audit-notebooks` all run green; the workflow's YAML parses and its commands are the verified targets — **its first GitHub-runner execution is pending (OF-4, honestly NOT VERIFIED until then)** |
+| RC-05 | Hygiene | The merge itself removed the working-copy `node_modules` (tracked at the old commit, untracked at the new one) — the earlier "tree stays on disk" statement became false after the merge; the TS suite was unrunnable until `npm ci` | Reproduced the reproducibility contract: `npm ci` restores the tree; the suite passes (26/26); REMEDIATION_LOG R-17's wording annotated; `.auditvenv/` added to `.gitignore` | `make audit-ts` green on the restored tree |
+| RC-06 | Historical traceability | Risk: reconciling could erase the audit's own history | Preserved: every historical figure/finding remains, annotated with its correction (e.g. EA-5, VALIDATION_RESULTS §2's correction note); the headers state both the audit date and the reconciliation date | This log + the annotated documents |
+
+**Batch 5 commits:** on `main`, following the merged audit batches (the branch workflow ended with the merge; this reconciliation works on `main` directly, per the standing authorization to publish the audited state).

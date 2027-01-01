@@ -1,6 +1,6 @@
 # Prerequisite Validation
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
 
 Validation of (a) the academy's stated study prerequisites and (b) the internal season-to-season and chapter-to-chapter dependency claims.
 
@@ -43,7 +43,7 @@ Each season README states its prerequisites; the built content was checked for w
 
 | Project | Declared deps | Reproducible offline? | Evidence |
 |---|---|---|---|
-| All 12 Python projects | pyproject.toml each | Yes (12/12 `.venv`s in sync; 328 tests pass without network) | PROJECT_TESTS.md |
+| All 12 Python projects | pyproject.toml each | Yes (12/12 `.venv`s in sync; 332 tests pass without network) | PROJECT_TESTS.md |
 | k8s-status-mcp (TS) | package.json + lockfile; node_modules vendored | Yes (build + 26 tests pass offline) — but the vendored tree is a hygiene defect (see INVENTORY §5) | PROJECT_TESTS.md |
 | logsearch-mcp (Rust) | Cargo.toml; `cargo test --offline` passes | Yes (13 tests) | PROJECT_TESTS.md |
 | Notebooks (194) | pydantic (+ stdlib); some S01/S02 labs use httpx/websockets-style stdlib-adjacent deps | Being validated (NOTEBOOK_VALIDATION.md) | in progress |

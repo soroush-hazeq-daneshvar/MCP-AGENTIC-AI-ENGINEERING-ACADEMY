@@ -1,6 +1,6 @@
 # Validation Results
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Final sweep date:** 2026-12-29/2027-01-01 · **Method:** every result below was produced by executing the artifact in question. Nothing is reported as passing without an observed PASS.
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a` · **Method:** every result below was produced by executing the artifact in question. Nothing is reported as passing without an observed PASS.
 
 ## 1. Notebooks (the full-repo sweep, post-remediation)
 
@@ -41,7 +41,7 @@ Harness: `tools/validate_notebooks.py` (promoted + fixed in this audit — see �
 | fleet-team-operational | pytest | **4 passed** |
 | fleet-bridge | pytest | **4 passed**; `demo`/`eval`/`battery` exit 0; the eval's verdict **SHIP** |
 
-**Totals: 339 Python tests + 26 TypeScript + 13 Rust = 378 test executions, 0 failures.** Plus the 194 notebook executions. Every project installs offline from its pyproject/package.json/Cargo.toml; no network access is needed for any green result above.
+**Totals (re-run 2027-01-01 against current `main` @ `79df22a`, correcting the earlier arithmetic): 332 Python tests + 26 TypeScript + 13 Rust = 371 project test executions, 0 failures.** Separately, 194 notebook executions (§1). *The 2026-12 audit report previously stated "339 Python / 378 total" — that was an addition error across the twelve suites (66+77+28+22+17+14+24+30+29+17+4+4 = 332); the corrected figures here are from the re-run, executed via `make audit-python`.* Every project installs offline from its pyproject/package.json/Cargo.toml; no network access is needed for any green result above. `npm ci` restores the TypeScript tree from the lockfile (verified on a clean tree after the merge removed the working-copy node_modules).
 
 ## 3. Static consistency (post-remediation)
 
@@ -76,4 +76,4 @@ Harness: `tools/validate_notebooks.py` (promoted + fixed in this audit — see �
 
 ## 6. Verdict
 
-**Independently validated (L4):** all 194 notebooks execute clean; all 378 project tests pass; the static invariants hold; the external claims verify. The remaining limitations above are documented, bounded, and none is a correctness defect in the curriculum's content.
+**Repository-validated (L4, per the corrected ladder definition in BASELINE_STATUS §5):** all 194 notebooks execute clean; all 371 project tests pass; the static invariants hold; the external claims verify. All of it is reproducible from a clean checkout via `make audit` and in CI (`.github/workflows/academy-validation.yml`). This is *repository* validation — performed by the academy's own QA process, not an external third-party review; the distinction is stated in COMPETENCY_FRAMEWORK §5. The remaining limitations above are documented, bounded, and none is a correctness defect in the curriculum's content.

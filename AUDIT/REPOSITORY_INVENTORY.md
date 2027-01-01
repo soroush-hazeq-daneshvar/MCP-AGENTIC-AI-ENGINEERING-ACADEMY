@@ -1,6 +1,6 @@
 # Repository Inventory
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Baseline SHA (main):** `298f6d445eb418be6697cb8571a3a5ba995c3283` · **Inventory date:** 2026-12-29
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
 
 Every number below was counted from the working tree on the audit branch, not inferred from documentation.
 
@@ -99,6 +99,7 @@ The vendored `node_modules/` (1,893 tracked files, including compiled `.bin/` sh
 
 ## 8. Git state
 
-- Branch at audit start: `main` @ `298f6d445eb418be6697cb8571a3a5ba995c3283` ("Season 10 review pass: the honest note completed, all scans green"), pushed to `origin/main`.
-- Audit work is performed on branch `audit/2026-12-comprehensive` (created from `main` @ `298f6d4`); `main` is preserved untouched.
-- Working tree at audit start: clean.
+- Branch at audit start: `main` @ `298f6d445eb418be6697cb8571a3a5ba995c3283` ("Season 10 review pass: the honest note completed, all scans green").
+- Audit work was performed on branch `audit/2026-12-comprehensive` (created from that baseline; `main` untouched during remediation), then fast-forward-merged: **`main` is now at `79df22a`** (the audit-batch head), pushed to `origin/main`, branch deleted.
+- Working tree: clean throughout.
+- **Note (2027-01-01 reconciliation):** the tracked-file count in §1 (2,949) was the pre-remediation figure; after the node_modules untracking it is **1,072** (1,066 at `79df22a` + this reconciliation's additions). The commit count was 110 at baseline; it is now 115+.

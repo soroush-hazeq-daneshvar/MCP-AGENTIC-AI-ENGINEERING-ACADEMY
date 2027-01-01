@@ -1,6 +1,6 @@
 # Documentation Map
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
 
 What each document is, what it claims, and whether it matches the built repository. "Drift" = the document describes something other than what exists.
 

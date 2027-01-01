@@ -1,6 +1,6 @@
 # Competency Framework
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
 
 Whether the academy actually **measures** engineering competence — and what it should require per season. Three dimensions: **Knowledge** (can the student explain protocols/algorithms/architectures and defend decisions), **Implementation** (can they build/test/debug independently), **Engineering Judgment** (can they spot inappropriate architectures, weigh trade-offs, respond to failures).
 
@@ -45,4 +45,6 @@ For every season: **Quiz ≥ 80 per chapter** · **Exam ≥ 80** · **Practical:
 
 - The academy cannot verify quiz integrity (self-administered); the practicals and projects are the verifiable core.
 - The judgment layer (§3.2) is a recommendation, not a built instrument — adopting it is a P3 enhancement requiring approval.
-- The academy's own completion status (this audit's L4) attests the *materials*, not any student.
+- The academy's own completion status (L4) attests the *materials*, not any student.
+- **What L1–L4 mean, precisely (defined 2027-01-01):** L1 content complete (artifacts exist) · L2 code implemented (source present) · L3 own tests passed (the project suites green at their recorded run) · **L4 repository-validated: the full evidence — 371 project tests, 194 notebook executions, doc scans, citation checks — re-run against current `main` and reproducible by anyone from a clean checkout via `make audit`/CI.** L4 is *repository* validation performed by the academy's own QA process (the same author as the curriculum): it is not external third-party review, and it is never labeled as such. L5 (production validated) is a separate category the academy never claims: it would require real-world operation receipts, which the honest-labels doctrine assigns to the production team.
+- Completing the academy demonstrates **knowledge acquisition, implementation capability, and exercised engineering judgment** (the Q10 code-defect analysis, the design essays, the practicals' gap-closing). It does **not** automatically certify professional production expertise; the recommended architecture-defense examination (§3.2) would strengthen the judgment dimension if adopted.

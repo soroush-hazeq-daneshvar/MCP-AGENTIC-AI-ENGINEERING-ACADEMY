@@ -67,6 +67,21 @@ MCP-AGENTIC-AI-ENGINEERING-ACADEMY/
 4. **Pass the season examination** (≥ 80) before advancing. Progression is explicitly gated.
 5. **Answer keys are separate.** `assessments/*/answer-keys/` is instructor material — stay out of it until you have passed.
 
+## Validating the repository
+
+From a clean checkout (requires `uv`, Node.js, a Rust toolchain):
+
+```bash
+make audit          # everything: 12 Python suites, TS, Rust, docs, 194 notebooks
+make audit-python   # the 12 Python project suites (332 tests)
+make audit-ts       # the TypeScript suite (npm ci + build + 26 tests)
+make audit-rust     # the Rust suite (13 tests, offline)
+make audit-docs     # links, quiz/key correspondence, lesson template, key separation
+make audit-notebooks# all 194 lab notebooks, executed headlessly
+```
+
+Every target exits non-zero on failure; environments are created on first run. The same checks run in CI (`.github/workflows/academy-validation.yml`).
+
 ## Current status
 
 **All ten seasons are complete, validated, and reviewed** (production through 2026-12-29; the full audit evidence is in `AUDIT/`).
@@ -84,7 +99,7 @@ MCP-AGENTIC-AI-ENGINEERING-ACADEMY/
 | 09 — The Operational Fleet | **Complete — approved 2026-12-29** |
 | 10 — The First Real Events | **Complete — approved 2026-12-29** |
 
-Artifact ladder (per `AUDIT/BASELINE_STATUS.md`): **content complete ✓ · code implemented ✓ · own tests passed ✓ · independently validated ✓ (the 2026-12 audit: 194/194 notebooks, 367 project tests, 47/47 citations) · production validated — not claimed** (the academy's own doctrine forbids it: the fixtures are honestly labeled; the first real events' receipts are the production team's).
+Artifact ladder (per `AUDIT/BASELINE_STATUS.md`): **content complete ✓ · code implemented ✓ · own tests passed ✓ · repository-validated ✓ (reproducible via `make audit`: 194/194 notebooks, 371 project tests, doc checks — all runnable from a clean checkout) · production validated — not claimed** (the academy's own doctrine forbids it: the fixtures are honestly labeled; the first real events' receipts are the production team's).
 
 ## Verified ecosystem baseline
 
@@ -102,4 +117,4 @@ Personal professional learning program. All third-party specifications, SDKs, an
 
 ---
 
-**Release status:** `v2026.12` — content complete through Season 10; independently audited (see `AUDIT/FINAL_AUDIT_REPORT.md`).
+**Release status:** `v2027.01` — content complete through Season 10; repository-validated with reproducible evidence (`make audit`; the audit trail in `AUDIT/`). Not a third-party certification and not a production-readiness claim — see `AUDIT/FINAL_AUDIT_REPORT.md` §13.

@@ -1,6 +1,6 @@
 # Educational Artifacts Audit
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29 · **Method:** full execution of all 194 lab notebooks + all season project suites + static correspondence checks (lessons↔labs↔exercises↔quizzes↔keys). Nothing was accepted on existence of files.
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a` · **Method:** full execution of all 194 lab notebooks + all season project suites + static correspondence checks (lessons↔labs↔exercises↔quizzes↔keys). Nothing was accepted on existence of files.
 
 ## 1. Notebook execution (all 194)
 
@@ -19,7 +19,7 @@ Every student lab and every solution notebook across all ten seasons was execute
 
 ## 2. Season project execution
 
-All 12 Python projects: **328 tests passed, 0 failed**; TypeScript (k8s-status-mcp): build clean, **26 tests passed**; Rust (logsearch-mcp): **13 tests passed** (offline). All `demo/eval/battery` entry points exit 0. The only non-clean command is ops-assistant's *live* mode without Ollama — which exits 2 with a clear offline tip (`OPS_ASSISTANT_FAKE=1` exits 0); documented, guarded behavior. Full detail: VALIDATION_RESULTS.md §2.
+All 12 Python projects: **332 tests passed, 0 failed** (the earlier "328" was a suite-sum arithmetic error, corrected 2027-01-01); TypeScript (k8s-status-mcp): build clean, **26 tests passed**; Rust (logsearch-mcp): **13 tests passed** (offline). All `demo/eval/battery` entry points exit 0. The only non-clean command is ops-assistant's *live* mode without Ollama — which exits 2 with a clear offline tip (`OPS_ASSISTANT_FAKE=1` exits 0); documented, guarded behavior. Full detail: VALIDATION_RESULTS.md §2.
 
 ## 3. Correspondence checks (static)
 
@@ -58,4 +58,4 @@ Preserved and *institutionalized*: the fixture-recorded / seeded / replayed ladd
 | EA-2 | P1 | `labs/season-02/README.md` lists 11 lab names from an obsolete scheme (matches zero files) |
 | EA-3 | P2 | `lab-03-12` absent from S03 labs README; 5 S03 student notebooks lack solution-path pointers; 24 solution notebooks lack back-links to student versions; S01 labs README doesn't enumerate its notebooks |
 | EA-4 | P2 | The primary validation harness (`nb_validate3.py`, a temp-dir tool) has no `__main__` guard → false negatives on multiprocessing notebooks; should be promoted into the repo (`tools/`) with the guard fix |
-| EA-5 | — | **Positive finding:** 194/194 notebooks execute clean; 367 project tests green (328 Py + 26 TS + 13 Rust); zero framework imports in code; template uniformity 120/120 |
+| EA-5 | — | **Positive finding:** 194/194 notebooks execute clean; 371 project tests green (332 Py + 26 TS + 13 Rust; the 2026-12 report's "328/367" figures were suite-sum arithmetic errors, corrected 2027-01-01 — see VALIDATION_RESULTS §2); zero framework imports in code; template uniformity 120/120 |

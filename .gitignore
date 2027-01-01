@@ -28,3 +28,4 @@ uv.lock
 # Node / Rust build artifacts (audit 2026-12: keep these out of the tree)
 node_modules/
 target/
+.auditvenv/

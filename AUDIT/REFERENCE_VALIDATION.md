@@ -1,6 +1,6 @@
 # Reference Validation
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29 · **Method:** every unique arXiv identifier cited anywhere in `seasons/` and `curriculum/` was queried live against the official arXiv export API (`export.arxiv.org/api/query?id_list=...`) on the audit date. Titles below are the API's returned titles. No identifier was accepted without resolution.
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a` · **Method:** every unique arXiv identifier cited anywhere in `seasons/` and `curriculum/` was queried live against the official arXiv export API (`export.arxiv.org/api/query?id_list=...`) on the audit date. Titles below are the API's returned titles. No identifier was accepted without resolution.
 
 ## 1. arXiv citations: 47 cited, 47 resolved, 0 fabricated
 

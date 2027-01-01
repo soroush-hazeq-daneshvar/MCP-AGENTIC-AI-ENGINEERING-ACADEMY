@@ -1,6 +1,6 @@
 # Engineering Quality
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29 · **Basis:** the executed test evidence (328 Python + 26 TS + 13 Rust tests across 14 projects), the source review of all projects, and the static consistency checks.
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a` · **Basis:** the executed test evidence (332 Python + 26 TS + 13 Rust = 371 project tests across 14 projects (re-run 2027-01-01)), the source review of all projects, and the static consistency checks.
 
 ## 1. Architecture and separation of concerns
 
@@ -38,7 +38,7 @@ The chain-as-terminal-table design (S07) gives replay for free — the durabilit
 
 ## 6. Testing strategy
 
-14 projects, 367 tests, all green at audit time. Quality highlights: S06–S10's multi-process tests assert effects causally; the S07 battery runs fourteen named scenarios with a reproducibility gate (k=3 story-equivalence); the S02 protocol suite covers dual-era negotiation including the -32022 retry flow. Weaknesses: ~15 small `asyncio.sleep` scheduler-yields in S02's client tests (F-11, low risk); S07's battery re-export indirection could silently drop a scenario on a name typo (F-12, P3).
+14 projects, 371 tests (332+26+13), all green at the 2027-01-01 re-run. Quality highlights: S06–S10's multi-process tests assert effects causally; the S07 battery runs fourteen named scenarios with a reproducibility gate (k=3 story-equivalence); the S02 protocol suite covers dual-era negotiation including the -32022 retry flow. Weaknesses: ~15 small `asyncio.sleep` scheduler-yields in S02's client tests (F-11, low risk); S07's battery re-export indirection could silently drop a scenario on a name typo (F-12, P3).
 
 ## 7. Dependency management
 

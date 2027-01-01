@@ -1,6 +1,6 @@
 # Curriculum Review
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29 · **Scope:** the educational progression of all ten seasons, reconciled against the built repository (not the retired plan).
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a` · **Scope:** the educational progression of all ten seasons, reconciled against the built repository (not the retired plan).
 
 ## 1. The actual progression (as built)
 
@@ -40,7 +40,7 @@ The built progression is coherent and, in the audited chapters, **superior to th
 
 ## 4. Theory-to-practice balance
 
-Healthy and consistent across seasons: every chapter has a lesson (18 sections, incl. code examples, trade-offs, mistakes, security), an exercise set, a quiz, and 97 of 120 chapters have a lab notebook (the exceptions are the seasons' opening/closing chapter pairs, documented in each labs README). Each season closes with an integration project — all ten present, all with real test suites (see VALIDATION_RESULTS.md: 328 Python tests green, 26 TS, 13 Rust).
+Healthy and consistent across seasons: every chapter has a lesson (18 sections, incl. code examples, trade-offs, mistakes, security), an exercise set, a quiz, and 97 of 120 chapters have a lab notebook (the exceptions are the seasons' opening/closing chapter pairs, documented in each labs README). Each season closes with an integration project — all ten present, all with real test suites (see VALIDATION_RESULTS.md: 332 Python tests green, 26 TS, 13 Rust).
 
 ## 5. Repetition / duplication
 

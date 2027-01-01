@@ -1,6 +1,6 @@
 # Technical Accuracy
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Date:** 2026-12-29 · **Method:** live re-verification of the load-bearing external claims (arXiv export API, modelcontextprotocol.io, SDK doc hosts) + internal cross-checks of lessons against labs and projects. Nothing was accepted on the strength of the curriculum's own verification register alone.
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a` · **Method:** live re-verification of the load-bearing external claims (arXiv export API, modelcontextprotocol.io, SDK doc hosts) + internal cross-checks of lessons against labs and projects. Nothing was accepted on the strength of the curriculum's own verification register alone.
 
 ## 1. External claim verification (live, this audit)
 
@@ -53,7 +53,7 @@ Known honestly-logged failures preserved from the seasons' own registers: the Se
 
 - **Protocol shapes in code match the taught protocol:** S02's raw lifecycle/negotiation and S05's fleet bridge (`per-request _meta`, `server/discover`, `tools/list`, `tools/call`) are consistent lesson↔lab↔project (the S05 README's claims were checked against lesson 05-xx content and the infrastructure-agent project's actual modules).
 - **The honest-labels doctrine is technically enforced, not just stated:** the fixture-recorded/seeded distinction appears in data structures (`LatencyTrace.source`, `source: str = "fixture-incident: …"`, `honest_label` fields) — the labels are part of the type system, not prose.
-- **Determinism claims hold under execution:** 328 Python project tests + 26 TS + 13 Rust pass (PROJECT_TESTS.md); multi-process tests (S07) are causally asserted, not sleep-based; the 19 `time.sleep(` sites in *labs* are all in student-facing blocking-simulation demonstrations (teaching loop lag), not in tests or projects — acceptable and clearly framed.
+- **Determinism claims hold under execution:** 332 Python + 26 TS + 13 Rust pass (PROJECT_TESTS.md); multi-process tests (S07) are causally asserted, not sleep-based; the 19 `time.sleep(` sites in *labs* are all in student-facing blocking-simulation demonstrations (teaching loop lag), not in tests or projects — acceptable and clearly framed.
 - **numpy usage (8 notebook imports, S01/S02 only):** declared in the labs' own install cells (`pip install numpy httpx pydantic`) and load-bearing for the ML-foundations chapters (array ops, stable softmax, seeded `default_rng`). The framework-free/no-numpy doctrine begins at S05 and is stated there; S01–S04 never claimed it. **Classification: correct, not a defect.**
 - **The ops-assistant live mode** requires a local Ollama (graceful error with offline tip; fake mode exits 0) — documented behavior, correctly guarded.
 

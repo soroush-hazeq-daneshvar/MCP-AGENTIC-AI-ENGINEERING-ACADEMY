@@ -1,6 +1,6 @@
 # Baseline Status
 
-**Audit branch:** `audit/2026-12-comprehensive` · **Baseline (main):** `298f6d4` · **Date:** 2026-12-29
+**Reconciled:** 2027-01-01 · **Branch:** `main` (the audit branch `audit/2026-12-comprehensive` was merged to main and deleted) · the audit was performed 2026-12-29 against the then-baseline `298f6d4`; its findings were remediated and merged as commits `2ae3262`–`79df22a`
 
 ## 1. Actual completion status (evidence-based)
 
@@ -61,10 +61,10 @@ The academy adopts the five-level artifact ladder below. At baseline, before thi
 | L1 Content complete | all artifacts exist | all 10 seasons, all chapters |
 | L2 Code implemented | projects present with source | all 10 seasons |
 | L3 Tests passed | the project's own suite green, at last recorded run | recorded per season commit (S10: 4/4); re-verified in this audit |
-| L4 Independently validated | this audit's notebook/project/link/consistency evidence | in progress (VALIDATION_RESULTS.md) |
+| L4 Repository-validated | the academy's own QA process: notebook/project/link/consistency evidence, **reproducible by anyone from a clean checkout** via `make audit` (and CI) — *not* an external third-party review, and honestly not labeled as one | complete (re-run 2027-01-01; VALIDATION_RESULTS.md) |
 | L5 Production validated | real-world execution receipts | **not claimed for anything** — seasons 05–10 fixtures are honestly labeled as such (fixture-recorded / the wall is a feature); the academy's own doctrine forbids L5 claims from simulation |
 
 ## 6. Recoverable baseline
 
-- `main` @ `298f6d4` untouched; remote `origin/main` at same SHA.
-- Audit branch `audit/2026-12-comprehensive` created from baseline; all audit and remediation commits land on the audit branch only.
+- **Historical (2026-12-29):** the audit ran on branch `audit/2026-12-comprehensive` off the then-baseline `main` @ `298f6d4`, which stayed untouched during remediation.
+- **Current (2027-01-01):** the audit branch was fast-forward-merged to `main` (`298f6d4` → `79df22a`), pushed to `origin/main`, and deleted. The pre-audit history remains fully recoverable at `298f6d4` (git history preserved; no force-pushes ever used).

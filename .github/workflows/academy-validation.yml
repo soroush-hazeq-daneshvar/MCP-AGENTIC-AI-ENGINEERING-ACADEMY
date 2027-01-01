@@ -1,0 +1,65 @@
+# The academy's CI: the same validation entry points as `make audit`,
+# run on every push/PR to main. Everything is offline and CPU-only.
+#
+# Honest scope: this workflow verifies the repo's own checks (project
+# tests, docs, notebooks). It is NOT an external third-party review.
+name: academy-validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Run the 12 Python project suites
+        run: make audit-python
+
+  ts-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run the TypeScript suite (npm ci + build + tests)
+        run: make audit-ts
+
+  rust-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run the Rust suite (offline)
+        run: make audit-rust
+        env:
+          CARGO_NET_OFFLINE: "true"
+
+  docs-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Links, quiz/key correspondence, template, key separation
+        run: python3 tools/validate_docs.py
+
+  notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Execute all 194 lab notebooks
+        run: make audit-notebooks
+        timeout-minutes: 90
