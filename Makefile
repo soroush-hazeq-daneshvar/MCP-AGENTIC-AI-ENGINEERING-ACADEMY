@@ -31,13 +31,14 @@ help:
 audit: audit-python audit-ts audit-rust audit-docs audit-notebooks
 	@echo "=== ALL CHECKS PASSED ==="
 
-# --- Python project suites (creates each project's .venv on first run) ---
+# --- Python project suites (creates each project's .venv on first run;
+# the dev extra carries pytest, which is not a runtime dependency) ---
 audit-python:
 	@set -e; total=0; \
 	for p in $(PYTHON_PROJECTS); do \
 		if [ ! -x "$$p/.venv/bin/python" ]; then \
 			echo "  (creating venv: $$p)"; \
-			(cd $$p && uv venv --quiet && uv pip install --quiet -e .); \
+			(cd $$p && uv venv --quiet && uv pip install --quiet -e ".[dev]"); \
 		fi; \
 		out=$$(cd $$p && .venv/bin/python -m pytest tests/ -q 2>&1 | tail -1); \
 		echo "  $$p: $$out"; \
@@ -50,9 +51,10 @@ audit-python:
 # --- TypeScript project (npm ci is the reproducibility contract) ---
 audit-ts:
 	@set -e; cd $(TS_PROJECT); \
-	if [ ! -d node_modules ]; then echo "  (npm ci)"; npm ci --silent; fi; \
-	npm test >/tmp/make_ts.log 2>&1 || { tail -5 /tmp/make_ts.log; exit 1; }; \
-	grep -E "pass|fail" /tmp/make_ts.log | tail -2
+	if [ ! -d node_modules ]; then echo "  (npm ci)"; npm ci --no-fund --no-audit; fi; \
+	npm test > /tmp/make_ts.log 2>&1 || { echo "TS SUITE FAILED:" >&2; tail -20 /tmp/make_ts.log >&2; exit 1; }; \
+	grep -E "^ℹ (pass|fail)" /tmp/make_ts.log | tail -2; \
+	grep -q "ℹ fail 0" /tmp/make_ts.log || { echo "TS SUITE REPORTED FAILURES" >&2; exit 1; }
 
 # --- Rust project ---
 audit-rust:
@@ -83,4 +85,6 @@ audit-notebooks:
 		"labs/season-07/*.ipynb" "labs/season-07/solutions/*.ipynb" \
 		"labs/season-08/*.ipynb" "labs/season-08/solutions/*.ipynb" \
 		"labs/season-09/*.ipynb" "labs/season-09/solutions/*.ipynb" \
-		"labs/season-10/*.ipynb" "labs/season-10/solutions/*.ipynb"
+		"labs/season-10/*.ipynb" "labs/season-10/solutions/*.ipynb" \
+		> /tmp/make_nb.log 2>&1 || { echo "NOTEBOOK SWEEP FAILED:" >&2; grep -E "^FAIL" /tmp/make_nb.log >&2; tail -5 /tmp/make_nb.log >&2; exit 1; }; \
+	tail -1 /tmp/make_nb.log

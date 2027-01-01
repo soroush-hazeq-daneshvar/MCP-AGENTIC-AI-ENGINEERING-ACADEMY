@@ -123,3 +123,15 @@ The charter for this pass: verify everything against current `main`; correct the
 | RC-06 | Historical traceability | Risk: reconciling could erase the audit's own history | Preserved: every historical figure/finding remains, annotated with its correction (e.g. EA-5, VALIDATION_RESULTS §2's correction note); the headers state both the audit date and the reconciliation date | This log + the annotated documents |
 
 **Batch 5 commits:** on `main`, following the merged audit batches (the branch workflow ended with the merge; this reconciliation works on `main` directly, per the standing authorization to publish the audited state).
+
+---
+
+## Batch 6 — The first CI run's findings (2027-01-01, after push)
+
+The push triggered `academy-validation`'s first run (run 53176249228): **rust-tests PASS, docs-validation PASS; python-tests, ts-tests, notebooks FAIL.** The logs API requires admin rights, so the diagnosis below combines the check-run annotations ("exit code 2" = recipe failure) with a **clean-clone reproduction** (`git clone` to /tmp, run the targets) — which exposed a real defect the pre-built `.venv`s had masked:
+
+| ID | Category | Defect | Correction | Validation |
+|---|---|---|---|---|
+| RC-07 | Dependency declaration (P1) | **S06's async tests need `pytest-asyncio`, which was installed ad hoc in the original `.venv` but never declared in the `dev` extra** — a fresh install (`uv pip install -e .`) has no pytest at all (pytest also undeclared as a *transitive* guarantee), and no async plugin: 9 of 30 tests fail in a clean environment. The pre-built venvs masked this for every earlier validation run. | `Makefile`: install `-e ".[dev]"`; S06's `pyproject.toml` dev extra now declares `pytest-asyncio>=1.5`; S03's three projects' dev extras now declare `anyio>=4` explicitly (their tests use `@pytest.mark.anyio`; previously it rode in transitively via the `mcp` SDK) | Clean-clone repro: before = 9 failed; after the fix, `make audit-python` passes 332/332 from scratch |
+| RC-08 | CI observability (P2) | The failed jobs died silently: `npm ci --silent` under `set -e`, and the notebook sweep's output swallowed by the log file — no error surfaced in the annotations | `make audit-ts` and `make audit-notebooks` now print the failing output (the npm log tail / the FAIL lines) to stderr on failure; `npm ci` no longer `--silent`; the TS target also asserts `fail 0` explicitly | Local re-run green; the next CI run's log will carry the actual errors for any residual runner-specific failure |
+| RC-09 | Open finding | The ts-tests and notebooks failures could not be reproduced in the clean clone (both pass locally: 26/26 and 194/194) — runner-specific causes remain unknown until the hardened recipes print them | OF-4 stays open until a CI run is green | The next run's evidence |
